@@ -80,7 +80,8 @@
               "buildTarget": "app:build:development"
             },
             "ci": {
-              "progress": false
+              "buildTarget": "app:build:production",
+              "watch": false
             }
           },
           "defaultConfiguration": "development"
