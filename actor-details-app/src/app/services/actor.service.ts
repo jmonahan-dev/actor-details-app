@@ -36,6 +36,12 @@ export class ActorService {
     return of(this.mockActors.find(actor => actor.id === id));
   }
 
+  searchActors(query: string): Observable<Actor[]> {
+    return of(this.mockActors.filter(actor => 
+      actor.name.toLowerCase().includes(query.toLowerCase())
+    ));
+  }
+
   constructor() { }
 
 }
