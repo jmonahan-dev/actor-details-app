@@ -6,7 +6,7 @@ import { Observable, of } from 'rxjs';
   providedIn: 'root'
 })
 export class ActorService {
-  
+
   private mockActors: Actor[] = [
     {
       id: '1',
@@ -28,6 +28,9 @@ export class ActorService {
     }
   ];
     
+  getActors(): Observable<Actor[]> {
+    return of(this.mockActors);
+  }
 
   constructor() { }
 
