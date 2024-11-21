@@ -1,13 +1,60 @@
-<ion-header [translucent]="true">
+<!-- src/app/pages/actor-details/actor-details.page.html -->
+<ion-header>
   <ion-toolbar>
-    <ion-title>actor-details</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{actor?.name}}</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">actor-details</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  @if (actor) {
+    <ion-card>
+      <img [src]="actor.imageUrl" [alt]="actor.name">
+      <ion-card-header>
+        <ion-card-title>{{actor.name}}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{actor.biography}}</p>
+        <p><strong>Birth Date:</strong> {{actor.birthDate}}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Movies</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          @for (movie of actor.movies; track movie.id) {
+            <ion-item>
+              <ion-label>
+                <h2>{{movie.title}} ({{movie.year}})</h2>
+                <p>Role: {{movie.role}}</p>
+              </ion-label>
+            </ion-item>
+          }
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Awards</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          @for (award of actor.awards; track award.name) {
+            <ion-item>
+              <ion-label>
+                <h2>{{award.name}}</h2>
+                <p>{{award.category}} ({{award.year}})</p>
+              </ion-label>
+            </ion-item>
+          }
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  }
 </ion-content>
