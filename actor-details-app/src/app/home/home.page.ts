@@ -21,6 +21,9 @@ export class HomePage {
   }
 
   private loadActors() {
+    this.actorService.getActors().subscribe(actors => {
+      this.actors = actors;
+    });
   }
 
   handleSearch() {
