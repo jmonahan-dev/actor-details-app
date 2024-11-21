@@ -26,7 +26,10 @@ export class HomePage {
     });
   }
 
-  handleSearch() {
-    
+  handleSearch(event: any) {
+    const query = event.target.value.toLowerCase();
+    this.actorService.searchActors(query).subscribe(results => {
+      this.actors = results;
+    });
   }
 }
