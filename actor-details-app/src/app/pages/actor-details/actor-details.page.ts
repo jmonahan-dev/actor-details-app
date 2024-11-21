@@ -22,8 +22,12 @@ import { ActivatedRoute } from '@angular/router';
     IonCardTitle]
 })
 export class ActorDetailsPage implements OnInit {
+  actor?: Actor;
 
-  constructor() { }
+  constructor(
+    private route: ActivatedRoute,
+    private actorService: ActorService
+  ) {}
 
   ngOnInit() {
   }
