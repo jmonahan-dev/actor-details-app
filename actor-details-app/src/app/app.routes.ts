@@ -18,4 +18,8 @@ export const routes: Routes = [
     path: 'actor-list',
     loadComponent: () => import('./pages/actor-list/actor-list.page').then( m => m.ActorListPage)
   },
+  {
+    path: 'actor/:id',
+    loadComponent: () => import('./pages/actor-details/actor-details.page').then(m => m.ActorDetailsPage)
+  }
 ];
