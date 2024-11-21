@@ -1,20 +1,26 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Blank
+      Actors Directory
     </ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar (ionInput)="handleSearch($event)" animated="true"></ion-searchbar>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <ion-list>
+    @for (actor of actors; track actor.id) {
+    <ion-item [routerLink]="['/actor', actor.id]">
+      <ion-avatar slot="start">
+        <img src="assets/images/actors/TomHanks.jpg" alt="{{actor.name}}">
+      </ion-avatar>
+      <ion-label>
+        <h2>{{actor.name}}</h2>
+        <p>{{actor.movies.length || 0}} movies</p>
+      </ion-label>
+    </ion-item>
+    }
+  </ion-list>
 </ion-content>
