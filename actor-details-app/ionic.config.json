@@ -1,7 +1,0 @@
-{
-  "name": "actor-details",
-  "integrations": {
-    "capacitor": {}
-  },
-  "type": "angular-standalone"
-}
