@@ -17,6 +17,13 @@ export class HomePage {
   constructor(private actorService: ActorService) {}
 
   ngOnInit() {
-   
+    this.loadActors();
+  }
+
+  private loadActors() {
+  }
+
+  handleSearch() {
+    
   }
 }
