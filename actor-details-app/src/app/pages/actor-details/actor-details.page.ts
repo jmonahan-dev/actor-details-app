@@ -1,14 +1,25 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonBackButton, IonButtons, IonCard, IonCardContent, IonCardHeader, IonCardTitle } from '@ionic/angular/standalone';
+import { ActorService } from '../../services/actor.service';
+import { Actor } from '../../models/actor.interface';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-actor-details',
   templateUrl: './actor-details.page.html',
   styleUrls: ['./actor-details.page.scss'],
   standalone: true,
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
+  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonList,
+    IonItem,
+    IonLabel,
+    IonBackButton,
+    IonButtons,
+    IonCard,
+    IonCardContent,
+    IonCardHeader,
+    IonCardTitle]
 })
 export class ActorDetailsPage implements OnInit {
 
