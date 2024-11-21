@@ -30,6 +30,11 @@ export class ActorDetailsPage implements OnInit {
   ) {}
 
   ngOnInit() {
+    const id = this.route.snapshot.paramMap.get('id');
+    if (id) {
+      this.actorService.getActorById(id).subscribe(actor => {
+        this.actor = actor;
+      });
+    }
   }
-
 }
