@@ -32,6 +32,10 @@ export class ActorService {
     return of(this.mockActors);
   }
 
+  getActorById(id: string): Observable<Actor | undefined> {
+    return of(this.mockActors.find(actor => actor.id === id));
+  }
+
   constructor() { }
 
 }
