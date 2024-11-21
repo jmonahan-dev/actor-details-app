@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonAvatar, IonSearchbar  } from '@ionic/angular/standalone';
+import { ActorService } from '../services/actor.service';
+import { Actor } from '../models/actor.interface';
 
 @Component({
   selector: 'app-home',
@@ -9,5 +11,12 @@ import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel
   imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonAvatar, IonSearchbar],
 })
 export class HomePage {
-  constructor() {}
+
+  actors: Actor[] = [];
+
+  constructor(private actorService: ActorService) {}
+
+  ngOnInit() {
+   
+  }
 }
