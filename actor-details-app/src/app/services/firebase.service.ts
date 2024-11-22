@@ -24,6 +24,9 @@ export class FirebaseService {
   }
 
   async getActorById(id: string): Promise<Actor | null> {
+    const docRef = doc(this.db, 'actors', id);
+    const docSnap = await getDoc(docRef);
+    return docSnap.exists() ? { id: docSnap.id, ...docSnap.data() } as Actor : null;
     
   }
 
