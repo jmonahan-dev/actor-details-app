@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonBackButton, IonButtons, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonCardSubtitle } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonBackButton, IonButtons, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonCardSubtitle, IonAvatar } from '@ionic/angular/standalone';
 import { ActorService } from '../../services/actor.service';
 import { Actor } from '../../models/actor.interface';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AiRecommendationService } from '../../services/ai-recommendation.service';
 
 @Component({
@@ -26,7 +26,9 @@ import { AiRecommendationService } from '../../services/ai-recommendation.servic
     IonCardContent,
     IonCardHeader,
     IonCardTitle,
-    IonCardSubtitle
+    IonCardSubtitle,
+    IonAvatar,
+    RouterLink
   ]
 })
 export class ActorDetailsPage implements OnInit {
