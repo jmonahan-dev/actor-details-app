@@ -5,6 +5,7 @@ import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel
 import { ActorService } from '../../services/actor.service';
 import { Actor } from '../../models/actor.interface';
 import { ActivatedRoute } from '@angular/router';
+import { AiRecommendationService } from '../../services/ai-recommendation.service';
 
 @Component({
   selector: 'app-actor-details',
@@ -26,7 +27,8 @@ export class ActorDetailsPage implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private actorService: ActorService
+    private actorService: ActorService,
+    private aiRecommendationService: AiRecommendationService
   ) {}
 
   ngOnInit() {
