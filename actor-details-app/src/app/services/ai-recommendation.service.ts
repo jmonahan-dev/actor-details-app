@@ -30,5 +30,18 @@ export class AiRecommendationService {
 
   private calculateSimilarityScore(actor1: Actor, actor2: Actor): number  {
     let score = 0;
+
+    // Compare movies by year and role type
+    const commonYears = actor1.movies.filter(m1 => 
+      actor2.movies.some(m2 => Math.abs(m1.year - m2.year) <= 5)
+    ).length;
+
+    // Compare awards
+    const commonAwards = actor1.awards.filter(a1 =>
+      actor2.awards.some(a2 => a1.category === a2.category)
+    ).length;
+
+    score = (commonYears * 2) + (commonAwards * 3);
+    return score;
   }
 }
