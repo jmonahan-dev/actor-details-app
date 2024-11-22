@@ -35,4 +35,8 @@ export class FirebaseService {
     await updateDoc(docRef, actor);
   }
 
+  async deleteActor(id: string): Promise<void> {
+    
+  }
+
 }
