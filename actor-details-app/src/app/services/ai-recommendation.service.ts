@@ -19,6 +19,16 @@ export class AiRecommendationService {
 
   private rankSimilarActors(actors: Actor[], targetActor: Actor): Actor[] {
     return actors
+    .filter(actor => actor.id !== targetActor.id)
+      .map(actor => ({
+        ...actor,
+        score: this.calculateSimilarityScore(actor, targetActor)
+      }))
+      .sort((a: any, b: any) => b.score - a.score)
+      .slice(0, 3);
+  }
 
+  private calculateSimilarityScore(actor1: Actor, actor2: Actor): number  {
+    let score = 0;
   }
 }
