@@ -24,6 +24,7 @@ import { AiRecommendationService } from '../../services/ai-recommendation.servic
 })
 export class ActorDetailsPage implements OnInit {
   actor?: Actor;
+  similarActors: Actor[] = [];
 
   constructor(
     private route: ActivatedRoute,
@@ -36,7 +37,16 @@ export class ActorDetailsPage implements OnInit {
     if (id) {
       this.actorService.getActorById(id).subscribe(actor => {
         this.actor = actor;
+        if (actor) {
+          this.loadSimilarActors(actor);
+        }
       });
     }
+  }
+
+  private loadSimilarActors(actor: Actor) {
+    this.aiRecommendationService.getSimilarActors(actor).subscribe(actors => {
+      this.similarActors = actors;
+    });
   }
 }
