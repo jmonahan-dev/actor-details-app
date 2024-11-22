@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, addDoc } from 'firebase/firestore';
+import { getFirestore, collection, addDoc, getDocs, getDoc, doc, updateDoc, deleteDoc} from 'firebase/firestore';
 import { environment } from '../../environments/environment';
 import { Actor } from '../models/actor.interface';
 
@@ -19,6 +19,7 @@ export class FirebaseService {
   }
 
   async getActors(): Promise<Actor[]> {
-    
+    const querySnapshot = await getDocs(collection(this.db, 'actors'));
+    return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Actor));
   }
 }
