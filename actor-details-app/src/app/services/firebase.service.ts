@@ -36,7 +36,7 @@ export class FirebaseService {
   }
 
   async deleteActor(id: string): Promise<void> {
-    
+    await deleteDoc(doc(this.db, 'actors', id));
   }
 
 }
