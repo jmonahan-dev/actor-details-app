@@ -17,4 +17,8 @@ export class FirebaseService {
     const docRef = await addDoc(collection(this.db, 'actors'), actor);
     return docRef.id;
   }
+
+  async getActors(): Promise<Actor[]> {
+    
+  }
 }
