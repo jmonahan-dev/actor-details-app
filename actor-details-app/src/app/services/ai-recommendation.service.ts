@@ -1,4 +1,6 @@
 import { Injectable } from '@angular/core';
+import { Actor } from '../models/actor.interface';
+import { ActorService } from './actor.service';
 
 @Injectable({
   providedIn: 'root'
