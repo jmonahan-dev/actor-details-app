@@ -6,6 +6,7 @@ import { environment } from '../../environments/environment';
   providedIn: 'root'
 })
 export class GeminiService {
+  private genAI = new GoogleGenerativeAI(environment.apiKey);
 
   constructor() { }
 }

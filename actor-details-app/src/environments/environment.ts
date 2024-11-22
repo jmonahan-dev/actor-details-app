@@ -12,7 +12,8 @@ export const environment = {
   messagingSenderId: "61835378410",
   appId: "1:61835378410:web:a4c6f58f48cd6a8bc4e193",
   measurementId: "G-B9V2P2KQK1"
-  }
+  },
+  apiKey: 'AIzaSyDYbCPNAHnnXiydGnecdvKIexYzb8ZsYYU'
 };
 
 /*
