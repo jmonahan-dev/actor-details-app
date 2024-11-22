@@ -39,4 +39,9 @@ export class FirebaseService {
     await deleteDoc(doc(this.db, 'actors', id));
   }
 
+  async searchActors(searchTerm: string): Promise<Actor[]> {
+   
+    
+  }
+
 }
