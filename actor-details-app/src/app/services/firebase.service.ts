@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, addDoc, getDocs, getDoc, doc, updateDoc, deleteDoc, query } from 'firebase/firestore';
+import { getFirestore, collection, addDoc, getDocs, getDoc, doc, updateDoc, deleteDoc, query, where } from 'firebase/firestore';
 import { environment } from '../../environments/environment';
 import { Actor } from '../models/actor.interface';
 
@@ -41,7 +41,9 @@ export class FirebaseService {
 
   async searchActors(searchTerm: string): Promise<Actor[]> {
     const q = query(
-      
+      collection(this.db, 'actors'),
+      where('name', '>=', searchTerm),
+      where('name', '<=', searchTerm + '\uf8ff')
     );
 
   }
