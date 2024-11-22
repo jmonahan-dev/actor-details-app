@@ -6,6 +6,7 @@ import { ActorService } from '../../services/actor.service';
 import { Actor } from '../../models/actor.interface';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AiRecommendationService } from '../../services/ai-recommendation.service';
+import { GeminiService } from '../../services/gemini.service';
 
 @Component({
   selector: 'app-actor-details',
@@ -34,6 +35,7 @@ import { AiRecommendationService } from '../../services/ai-recommendation.servic
 export class ActorDetailsPage implements OnInit {
   actor?: Actor;
   similarActors: Actor[] = [];
+  aiInsights: string = '';
 
   constructor(
     private route: ActivatedRoute,
