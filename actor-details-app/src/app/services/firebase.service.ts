@@ -31,7 +31,8 @@ export class FirebaseService {
   }
 
   async updateActor(id: string, actor: Partial<Actor>): Promise<void> {
-    
+    const docRef = doc(this.db, 'actors', id);
+    await updateDoc(docRef, actor);
   }
 
 }
