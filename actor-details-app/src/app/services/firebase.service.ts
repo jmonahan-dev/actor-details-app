@@ -27,6 +27,10 @@ export class FirebaseService {
     const docRef = doc(this.db, 'actors', id);
     const docSnap = await getDoc(docRef);
     return docSnap.exists() ? { id: docSnap.id, ...docSnap.data() } as Actor : null;
+
+  }
+
+  async updateActor(id: string, actor: Partial<Actor>): Promise<void> {
     
   }
 
