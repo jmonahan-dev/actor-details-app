@@ -51,6 +51,7 @@ export class ActorDetailsPage implements OnInit {
         this.actor = actor;
         if (actor) {
           this.loadSimilarActors(actor);
+          this.loadAiInsights(actor.name);
         }
       });
     }
@@ -61,4 +62,14 @@ export class ActorDetailsPage implements OnInit {
       this.similarActors = actors;
     });
   }
+
+
+  private async loadAiInsights(actorName: string) {
+    try {
+      this.aiInsights = await this.geminiService.getActorInsights(actorName);
+    } catch (error) {
+      console.error('Error loading AI insights:', error);
+    }
+  }
+
 }
