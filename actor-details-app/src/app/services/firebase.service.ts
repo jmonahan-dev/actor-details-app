@@ -45,6 +45,8 @@ export class FirebaseService {
       where('name', '>=', searchTerm),
       where('name', '<=', searchTerm + '\uf8ff')
     );
+    const querySnapshot = await getDocs(q);
+    return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Actor));
 
   }
 
