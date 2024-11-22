@@ -40,7 +40,8 @@ export class ActorDetailsPage implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private actorService: ActorService,
-    private aiRecommendationService: AiRecommendationService
+    private aiRecommendationService: AiRecommendationService,
+    private geminiService: GeminiService
   ) {}
 
   ngOnInit() {
