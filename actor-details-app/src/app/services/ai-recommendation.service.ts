@@ -7,5 +7,10 @@ import { ActorService } from './actor.service';
 })
 export class AiRecommendationService {
 
-  constructor() { }
+  constructor(private actorService: ActorService) {}
+
+  getSimilarActors(actor: Actor): Observable<Actor[]> {
+    
+    
+  }
 }
