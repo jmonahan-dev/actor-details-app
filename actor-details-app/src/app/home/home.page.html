@@ -14,7 +14,7 @@
     @for (actor of actors; track actor.id) {
     <ion-item [routerLink]="['/actor', actor.id]">
       <ion-avatar slot="start">
-        <img src="assets/images/actors/TomHanks.jpg" alt="{{actor.name}}">
+        <img [src]="actor.imageUrl" [alt]="actor.name">
       </ion-avatar>
       <ion-label>
         <h2>{{actor.name}}</h2>

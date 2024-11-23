@@ -13,7 +13,7 @@ export class ActorService {
       name: 'Tom Hanks',
       biography: 'American actor and filmmaker...',
       birthDate: '1956-07-09',
-      imageUrl: 'https://example.com/tom-hanks.jpg',
+      imageUrl: 'assets/images/actors/TomHanks.jpg',
       movies: [
         { id: '1', title: 'Forrest Gump', year: 1994, role: 'Forrest Gump' },
         { id: '2', title: 'Cast Away', year: 2000, role: 'Chuck Noland' }
@@ -24,6 +24,26 @@ export class ActorService {
       socialMedia: {
         twitter: '@tomhanks',
         instagram: '@tomhanks'
+      }
+    },
+    {
+      id: '2',
+      name: 'Tom Hardy',
+      biography: 'British actor known for intense character portrayals',
+      birthDate: '1977-09-15',
+      imageUrl: 'assets/images/actors/TomHardy.jpg',
+      movies: [
+        { id: '3', title: 'Mad Max: Fury Road', year: 2015, role: 'Max Rockatansky' },
+        { id: '4', title: 'The Dark Knight Rises', year: 2012, role: 'Bane' },
+        { id: '5', title: 'Inception', year: 2010, role: 'Eames' },
+        { id: '6', title: 'Warrior', year: 2011, role: 'Tommy Conlon' }
+      ],
+      awards: [
+        { name: 'Academy Award Nomination', year: 2016, category: 'Best Supporting Actor' }
+      ],
+      socialMedia: {
+        twitter: '@tomhardy',
+        instagram: '@tomhardy'
       }
     }
   ];
