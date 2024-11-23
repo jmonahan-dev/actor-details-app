@@ -59,25 +59,35 @@ export class HomePage {
   }
 
   private updateFilterOptions() {
-    // Get unique genres
-    this.genres = [...new Set(this.actors.flatMap(actor => actor.genres))];
+    // Get unique genres using reduce instead of flatMap
+    const genreSet = new Set<string>();
+    this.actors.forEach(actor => {
+      actor.genres.forEach(genre => genreSet.add(genre));
+    });
+    this.genres = Array.from(genreSet);
     
     // Get unique award types
-    this.awardTypes = [...new Set(this.actors.flatMap(actor => 
-      actor.awards.map(award => award.category)
-    ))];
+    const awardTypeSet = new Set<string>();
+    this.actors.forEach(actor => {
+      actor.awards.forEach(award => awardTypeSet.add(award.category));
+    });
+    this.awardTypes = Array.from(awardTypeSet);
   }
-
 
   handleSearch(event: any) {
     const query = event.target.value.toLowerCase();
-    if (!query) {
-      // If search is empty, show all actors
-      this.filteredActors = this.actors;
-    } else {
-      // Filter actors based on search
-      this.filteredActors = this.actors.filter(actor =>
-        actor.name.toLowerCase().includes(query)
+    this.applyFilters(query);
+  }
+  
+  applyFilters(searchQuery: string = '') {
+    this.isLoading = true;
+    let filtered = [...this.actors];
+
+    // Apply search query
+    if (searchQuery) {
+      filtered = filtered.filter(actor => 
+        actor.name.toLowerCase().includes(searchQuery) ||
+        actor.movies.some(movie => movie.title.toLowerCase().includes(searchQuery))
       );
     }
   }
