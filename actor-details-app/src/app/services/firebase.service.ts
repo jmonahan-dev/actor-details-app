@@ -50,4 +50,9 @@ export class FirebaseService {
 
   }
 
+  // New initialization method
+  async addInitialActors() {
+    const actorsCollection = collection(this.db, 'actors');
+  }
+
 }
