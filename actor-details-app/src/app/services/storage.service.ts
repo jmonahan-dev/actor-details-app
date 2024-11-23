@@ -6,6 +6,12 @@ import { Actor } from '../models/actor.interface';
   providedIn: 'root'
 })
 export class StorageService {
+  async saveActors(actors: Actor[]) {
+    await Preferences.set({
+      key: 'actors',
+      value: JSON.stringify(actors)
+    });
+  }
 
   constructor() { }
 }
