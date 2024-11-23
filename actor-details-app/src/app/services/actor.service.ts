@@ -3,7 +3,7 @@ import { Actor } from '../models/actor.interface';
 import { Observable, of, from  } from 'rxjs';
 import { StorageService } from './storage.service';
 import { FirebaseService } from './firebase.service';
-import { tap, catchError } from 'rxjs/operators';
+import { tap, catchError, map } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -68,16 +68,32 @@ export class ActorService {
   }
 
   getActorById(id: string): Observable<Actor | undefined> {
-    return of(this.mockActors.find(actor => actor.id === id));
+    return from(this.firebaseService.getActorById(id)).pipe(
+      map(actor => actor ?? undefined), // Convert null to undefined
+      catchError(async () => {
+        console.log('Using cached data for actor');
+        const cachedActors = await this.storageService.getActors();
+        return cachedActors.find(actor => actor.id === id) || 
+               this.mockActors.find(actor => actor.id === id);
+      })
+    );
   }
 
   searchActors(query: string): Observable<Actor[]> {
-    return of(this.mockActors.filter(actor => 
-      actor.name.toLowerCase().includes(query.toLowerCase())
-    ));
+    return from(this.firebaseService.searchActors(query)).pipe(
+      catchError(async () => {
+        console.log('Using cached data for search');
+        const cachedActors = await this.storageService.getActors();
+        const actorsToSearch = cachedActors.length ? cachedActors : this.mockActors;
+        return actorsToSearch.filter(actor => 
+          actor.name.toLowerCase().includes(query.toLowerCase())
+        );
+      })
+    );
   }
 
   
 
 }
+
 
