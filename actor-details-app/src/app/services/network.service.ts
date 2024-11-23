@@ -9,5 +9,15 @@ export class NetworkService {
   private isOnline = new BehaviorSubject<boolean>(true);
   public isOnline$ = this.isOnline.asObservable();
 
-  constructor() { }
+  constructor() { 
+    this.initNetworkStatus();
+  }
+
+  private async initNetworkStatus() {
+    const status = await Network.getStatus();
+    this.isOnline.next(status.connected);
+    Network.addListener('networkStatusChange', status => {
+      this.isOnline.next(status.connected);
+    });
+  }
 }
