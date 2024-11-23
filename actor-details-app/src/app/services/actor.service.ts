@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Actor } from '../models/actor.interface';
-import { Observable, of } from 'rxjs';
+import { Observable, of, from  } from 'rxjs';
 import { StorageService } from './storage.service';
 import { FirebaseService } from './firebase.service';
+import { tap, catchError } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -56,7 +57,14 @@ export class ActorService {
   ) { }
     
   getActors(): Observable<Actor[]> {
-    return of(this.mockActors);
+    return from(this.firebaseService.getActors()).pipe(
+      tap(actors => this.storageService.saveActors(actors)),
+      catchError(async () => {
+        console.log('Using cached data');
+        const cachedActors = await this.storageService.getActors();
+        return cachedActors.length ? cachedActors : this.mockActors;
+      })
+    );
   }
 
   getActorById(id: string): Observable<Actor | undefined> {
