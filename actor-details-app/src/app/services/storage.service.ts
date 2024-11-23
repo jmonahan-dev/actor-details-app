@@ -19,6 +19,10 @@ export class StorageService {
   }
 
   async saveAiInsights(actorId: string, insights: string) {
+    await Preferences.set({
+      key: `insights_${actorId}`,
+      value: insights
+    });
   }
 
   constructor() { }
