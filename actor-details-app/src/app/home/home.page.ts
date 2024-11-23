@@ -1,5 +1,9 @@
 import { Component } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonAvatar, IonSearchbar  } from '@ionic/angular/standalone';
+import { FormsModule } from '@angular/forms';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonAvatar, IonSearchbar,
+   IonSelect, IonSelectOption, IonSpinner, 
+         IonChip, IonIcon, IonButton
+  } from '@ionic/angular/standalone';
 import { ActorService } from '../services/actor.service';
 import { Actor } from '../models/actor.interface';
 import { CommonModule } from '@angular/common';
@@ -11,8 +15,16 @@ import { FirebaseService } from '../services/firebase.service';
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
   standalone: true,
-  imports: [RouterModule, CommonModule, IonHeader, IonToolbar, IonTitle, IonContent,
-     IonList, IonItem, IonLabel, IonAvatar, IonSearchbar],
+  imports: [
+    FormsModule,
+    RouterModule, CommonModule, IonHeader, IonToolbar, IonTitle, IonContent,
+     IonList, IonItem, IonLabel, IonAvatar, IonSearchbar,  IonSelect,
+     IonSelectOption,
+     IonSpinner,
+     IonChip,
+     IonIcon,
+     IonButton
+  ],
 })
 export class HomePage {
 
@@ -54,7 +66,7 @@ export class HomePage {
       this.filteredActors = actors; // Initialize filtered actors
       this.updateFilterOptions();
       this.isLoading = false;
-      console.log('Loaded actors:', actors);
+      //console.log('Loaded actors:', actors);
     });
   }
 
