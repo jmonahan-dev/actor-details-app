@@ -48,12 +48,24 @@ export class HomePage {
   }
 
   private loadActors() {
+    this.isLoading = true;
     this.actorService.getActors().subscribe(actors => {
       this.actors = actors;
       this.filteredActors = actors; // Initialize filtered actors
       console.log('Loaded actors:', actors);
     });
   }
+
+  private updateFilterOptions() {
+    // Get unique genres
+    this.genres = [...new Set(this.actors.flatMap(actor => actor.genres))];
+    
+    // Get unique award types
+    this.awardTypes = [...new Set(this.actors.flatMap(actor => 
+      actor.awards.map(award => award.category)
+    ))];
+  }
+
 
   handleSearch(event: any) {
     const query = event.target.value.toLowerCase();
