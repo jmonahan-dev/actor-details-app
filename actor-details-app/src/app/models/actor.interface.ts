@@ -4,6 +4,7 @@ export interface Actor {
     biography: string;
     birthDate: string;
     imageUrl: string;
+    genres: string[];
     movies: Movie[];
     awards: Award[];
     socialMedia: SocialMedia;
@@ -14,6 +15,7 @@ export interface Actor {
     title: string;
     year: number;
     role: string;
+    genre?: string;  // Made optional with '?'
   }
   
   export interface Award {

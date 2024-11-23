@@ -60,9 +60,10 @@ export class FirebaseService {
         biography: 'American actor and filmmaker, known for both comedic and dramatic roles.',
         birthDate: '1956-07-09',
         imageUrl: 'assets/images/actors/TomHanks.jpg',
+        genres: ['Drama', 'Comedy', 'War'],
         movies: [
-          { id: '1', title: 'Forrest Gump', year: 1994, role: 'Forrest Gump' },
-          { id: '2', title: 'Cast Away', year: 2000, role: 'Chuck Noland' }
+          { id: '1', title: 'Forrest Gump', year: 1994, role: 'Forrest Gump', genre: 'Drama' },
+          { id: '2', title: 'Cast Away', year: 2000, role: 'Chuck Noland', genre: 'Drama' }
         ],
         awards: [
           { name: 'Academy Award', year: 1994, category: 'Best Actor' }
@@ -73,16 +74,14 @@ export class FirebaseService {
         }
       },
       {
-        id: '2',
         name: 'Tom Hardy',
         biography: 'British actor known for intense character portrayals',
         birthDate: '1977-09-15',
         imageUrl: 'assets/images/actors/TomHardy.jpg',
+        genres: ['Action', 'Drama', 'Thriller'],
         movies: [
-          { id: '3', title: 'Mad Max: Fury Road', year: 2015, role: 'Max Rockatansky' },
-          { id: '4', title: 'The Dark Knight Rises', year: 2012, role: 'Bane' },
-          { id: '5', title: 'Inception', year: 2010, role: 'Eames' },
-          { id: '6', title: 'Warrior', year: 2011, role: 'Tommy Conlon' }
+          { id: '3', title: 'Mad Max: Fury Road', year: 2015, role: 'Max Rockatansky', genre: 'Action' },
+          { id: '4', title: 'The Dark Knight Rises', year: 2012, role: 'Bane', genre: 'Action' }
         ],
         awards: [
           { name: 'Academy Award Nomination', year: 2016, category: 'Best Supporting Actor' }
@@ -91,9 +90,62 @@ export class FirebaseService {
           twitter: '@tomhardy',
           instagram: '@tomhardy'
         }
+      },
+      {
+        name: 'Leonardo DiCaprio',
+        biography: 'Award-winning actor known for intense dramatic performances',
+        birthDate: '1974-11-11',
+        imageUrl: 'assets/images/actors/LeonardoDiCaprio.jpg',
+        genres: ['Drama', 'Thriller', 'Romance'],
+        movies: [
+          { id: '5', title: 'Inception', year: 2010, role: 'Cobb', genre: 'Sci-Fi' },
+          { id: '6', title: 'The Revenant', year: 2015, role: 'Hugh Glass', genre: 'Drama' }
+        ],
+        awards: [
+          { name: 'Academy Award', year: 2016, category: 'Best Actor' }
+        ],
+        socialMedia: {
+          twitter: '@leodicaprio',
+          instagram: '@leonardodicaprio'
+        }
+      },
+      {
+        name: 'Morgan Freeman',
+        biography: 'Iconic actor known for his distinctive voice and powerful presence',
+        birthDate: '1937-06-01',
+        imageUrl: 'assets/images/actors/MorganFreeman.jpg',
+        genres: ['Drama', 'Crime', 'Action'],
+        movies: [
+          { id: '7', title: 'The Shawshank Redemption', year: 1994, role: 'Red', genre: 'Drama' },
+          { id: '8', title: 'Million Dollar Baby', year: 2004, role: 'Eddie Scrap-Iron Dupris', genre: 'Drama' }
+        ],
+        awards: [
+          { name: 'Academy Award', year: 2005, category: 'Best Supporting Actor' }
+        ],
+        socialMedia: {
+          twitter: '@morgan_freeman',
+          instagram: '@morganfreeman'
+        }
+      },
+      {
+        name: 'Jennifer Lawrence',
+        biography: 'Versatile actress known for her authentic performances',
+        birthDate: '1990-08-15',
+        imageUrl: 'assets/images/actors/JenniferLawrence.jpg',
+        genres: ['Drama', 'Action', 'Sci-Fi'],
+        movies: [
+          { id: '9', title: 'Silver Linings Playbook', year: 2012, role: 'Tiffany Maxwell', genre: 'Drama' },
+          { id: '10', title: 'The Hunger Games', year: 2012, role: 'Katniss Everdeen', genre: 'Action' }
+        ],
+        awards: [
+          { name: 'Academy Award', year: 2013, category: 'Best Actress' }
+        ],
+        socialMedia: {
+          instagram: '@jenniferlawrence'
+        }
       }
     ];
-
+    
     // Check if actors already exist
     const existingActors = await this.getActors();
     if (existingActors.length === 0) {

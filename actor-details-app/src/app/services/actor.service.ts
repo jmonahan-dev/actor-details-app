@@ -17,6 +17,7 @@ export class ActorService {
       biography: 'American actor and filmmaker...',
       birthDate: '1956-07-09',
       imageUrl: 'assets/images/actors/TomHanks.jpg',
+      genres: ['Action', 'Drama', 'Thriller'],
       movies: [
         { id: '1', title: 'Forrest Gump', year: 1994, role: 'Forrest Gump' },
         { id: '2', title: 'Cast Away', year: 2000, role: 'Chuck Noland' }
@@ -35,6 +36,7 @@ export class ActorService {
       biography: 'British actor known for intense character portrayals',
       birthDate: '1977-09-15',
       imageUrl: 'assets/images/actors/TomHardy.jpg',
+      genres: ['Comedy', 'Drama', 'Action'],
       movies: [
         { id: '3', title: 'Mad Max: Fury Road', year: 2015, role: 'Max Rockatansky' },
         { id: '4', title: 'The Dark Knight Rises', year: 2012, role: 'Bane' },
@@ -49,6 +51,7 @@ export class ActorService {
         instagram: '@tomhardy'
       }
     }
+    
   ];
 
   constructor(
