@@ -16,6 +16,7 @@ import { FirebaseService } from '../services/firebase.service';
 export class HomePage {
 
   actors: Actor[] = [];
+  filteredActors: Actor[] = [];
 
   constructor(private actorService: ActorService,
     private firebaseService: FirebaseService
@@ -26,26 +27,33 @@ export class HomePage {
     this.loadActors();
   }
 
-  private loadActors() {
-    this.actorService.getActors().subscribe(actors => {
-      this.actors = actors;
-      console.log('Loaded actors:', actors);
-    });
-  }
-
-   handleSearch(event: any) {
-    const query = event.target.value.toLowerCase();
-    this.actorService.searchActors(query).subscribe(results => {
-      this.actors = results;
-    });
-  }
-
   private async initializeDatabase() {
     try {
       await this.firebaseService.addInitialActors();
       console.log('Database initialized');
     } catch (e) {
       console.error('Error initializing database:', e);
+    }
+  }
+
+  private loadActors() {
+    this.actorService.getActors().subscribe(actors => {
+      this.actors = actors;
+      this.filteredActors = actors; // Initialize filtered actors
+      console.log('Loaded actors:', actors);
+    });
+  }
+
+  handleSearch(event: any) {
+    const query = event.target.value.toLowerCase();
+    if (!query) {
+      // If search is empty, show all actors
+      this.filteredActors = this.actors;
+    } else {
+      // Filter actors based on search
+      this.filteredActors = this.actors.filter(actor =>
+        actor.name.toLowerCase().includes(query)
+      );
     }
   }
 }

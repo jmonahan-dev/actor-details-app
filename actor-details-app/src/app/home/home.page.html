@@ -11,14 +11,14 @@
 
 <ion-content [fullscreen]="true">
   <ion-list>
-    @for (actor of actors; track actor.id) {
+    @for (actor of filteredActors; track actor.id) {
     <ion-item [routerLink]="['/actor', actor.id]">
       <ion-avatar slot="start">
-        <img [src]="actor.imageUrl" [alt]="actor.name">
+        <img [src]="actor.imageUrl" alt="{{actor.name}}">
       </ion-avatar>
       <ion-label>
         <h2>{{actor.name}}</h2>
-        <p>{{actor.movies.length || 0}} movies</p>
+        <p>{{actor.movies.length}} movies</p>
       </ion-label>
     </ion-item>
     }
