@@ -13,5 +13,8 @@ export class StorageService {
     });
   }
 
+  async getActors(): Promise<Actor[]> { 
+  }
+
   constructor() { }
 }
