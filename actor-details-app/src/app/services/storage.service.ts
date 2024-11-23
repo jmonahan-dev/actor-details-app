@@ -25,5 +25,10 @@ export class StorageService {
     });
   }
 
+  async getAiInsights(actorId: string): Promise<string | null> {
+    const { value } = await Preferences.get({ key: `insights_${actorId}` });
+    return value;
+  }
+
   constructor() { }
 }
