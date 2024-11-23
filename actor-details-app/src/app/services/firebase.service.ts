@@ -73,13 +73,16 @@ export class FirebaseService {
         }
       },
       {
+        id: '2',
         name: 'Tom Hardy',
         biography: 'British actor known for intense character portrayals',
         birthDate: '1977-09-15',
         imageUrl: 'assets/images/actors/TomHardy.jpg',
         movies: [
           { id: '3', title: 'Mad Max: Fury Road', year: 2015, role: 'Max Rockatansky' },
-          { id: '4', title: 'The Dark Knight Rises', year: 2012, role: 'Bane' }
+          { id: '4', title: 'The Dark Knight Rises', year: 2012, role: 'Bane' },
+          { id: '5', title: 'Inception', year: 2010, role: 'Eames' },
+          { id: '6', title: 'Warrior', year: 2011, role: 'Tommy Conlon' }
         ],
         awards: [
           { name: 'Academy Award Nomination', year: 2016, category: 'Best Supporting Actor' }
@@ -90,6 +93,23 @@ export class FirebaseService {
         }
       }
     ];
+
+    // Check if actors already exist
+    const existingActors = await this.getActors();
+    if (existingActors.length === 0) {
+      for (const actor of initialActors) {
+        try {
+          await addDoc(actorsCollection, actor);
+          console.log(`Added actor: ${actor.name}`);
+        } catch (e) {
+          console.error(`Error adding actor ${actor.name}:`, e);
+        }
+      }
+      console.log('Initial actors added to database');
+    } else {
+      console.log('Database already contains actors');
+    }
+  
   }
 
 }

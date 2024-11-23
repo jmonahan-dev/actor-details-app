@@ -3,7 +3,7 @@ import { Actor } from '../models/actor.interface';
 import { Observable, of, from  } from 'rxjs';
 import { StorageService } from './storage.service';
 import { FirebaseService } from './firebase.service';
-import { tap, catchError, map } from 'rxjs/operators';
+import { tap, catchError, map, switchMap } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -59,10 +59,11 @@ export class ActorService {
   getActors(): Observable<Actor[]> {
     return from(this.firebaseService.getActors()).pipe(
       tap(actors => this.storageService.saveActors(actors)),
-      catchError(async () => {
+      catchError(() => {
         console.log('Using cached data');
-        const cachedActors = await this.storageService.getActors();
-        return cachedActors.length ? cachedActors : this.mockActors;
+        return from(this.storageService.getActors()).pipe(
+          map(actors => actors.length ? actors : this.mockActors)
+        );
       })
     );
   }
@@ -70,23 +71,27 @@ export class ActorService {
   getActorById(id: string): Observable<Actor | undefined> {
     return from(this.firebaseService.getActorById(id)).pipe(
       map(actor => actor ?? undefined), // Convert null to undefined
-      catchError(async () => {
+      catchError(() => {
         console.log('Using cached data for actor');
-        const cachedActors = await this.storageService.getActors();
-        return cachedActors.find(actor => actor.id === id) || 
-               this.mockActors.find(actor => actor.id === id);
+        return from(this.storageService.getActors()).pipe(
+          map(actors => actors.find(actor => actor.id === id) || 
+                       this.mockActors.find(actor => actor.id === id))
+        );
       })
     );
   }
 
   searchActors(query: string): Observable<Actor[]> {
     return from(this.firebaseService.searchActors(query)).pipe(
-      catchError(async () => {
+      catchError(() => {
         console.log('Using cached data for search');
-        const cachedActors = await this.storageService.getActors();
-        const actorsToSearch = cachedActors.length ? cachedActors : this.mockActors;
-        return actorsToSearch.filter(actor => 
-          actor.name.toLowerCase().includes(query.toLowerCase())
+        return from(this.storageService.getActors()).pipe(
+          map(actors => {
+            const actorsToSearch = actors.length ? actors : this.mockActors;
+            return actorsToSearch.filter(actor => 
+              actor.name.toLowerCase().includes(query.toLowerCase())
+            );
+          })
         );
       })
     );
