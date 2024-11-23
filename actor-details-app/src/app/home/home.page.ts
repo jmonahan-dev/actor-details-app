@@ -11,12 +11,23 @@ import { FirebaseService } from '../services/firebase.service';
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
   standalone: true,
-  imports: [RouterModule, CommonModule, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonAvatar, IonSearchbar],
+  imports: [RouterModule, CommonModule, IonHeader, IonToolbar, IonTitle, IonContent,
+     IonList, IonItem, IonLabel, IonAvatar, IonSearchbar],
 })
 export class HomePage {
 
   actors: Actor[] = [];
   filteredActors: Actor[] = [];
+  isLoading: boolean = false;
+
+  // Filter options
+  selectedGenre: string = '';
+  selectedAwardType: string = '';
+  sortBy: string = 'name';
+  
+  // Unique lists for filters
+  genres: string[] = [];
+  awardTypes: string[] = [];
 
   constructor(private actorService: ActorService,
     private firebaseService: FirebaseService
