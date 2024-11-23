@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Actor } from '../models/actor.interface';
 import { Observable, of } from 'rxjs';
+import { StorageService } from './storage.service';
+import { FirebaseService } from './firebase.service';
 
 @Injectable({
   providedIn: 'root'
@@ -47,6 +49,11 @@ export class ActorService {
       }
     }
   ];
+
+  constructor(
+    private firebaseService: FirebaseService,
+    private storageService: StorageService
+  ) { }
     
   getActors(): Observable<Actor[]> {
     return of(this.mockActors);
@@ -62,7 +69,7 @@ export class ActorService {
     ));
   }
 
-  constructor() { }
+  
 
 }
 
