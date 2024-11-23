@@ -1,4 +1,6 @@
 import { Injectable } from '@angular/core';
+import { Preferences } from '@capacitor/preferences';
+import { Actor } from '../models/actor.interface';
 
 @Injectable({
   providedIn: 'root'
