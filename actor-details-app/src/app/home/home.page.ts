@@ -104,5 +104,32 @@ export class HomePage {
         actor.awards.some(award => award.category === this.selectedAwardType)
       );
     }
+
+     // Apply sorting
+     filtered.sort((a, b) => {
+      switch (this.sortBy) {
+        case 'name':
+          return a.name.localeCompare(b.name);
+        case 'age':
+          return new Date(b.birthDate).getTime() - new Date(a.birthDate).getTime();
+        case 'movies':
+          return b.movies.length - a.movies.length;
+        default:
+          return 0;
+      }
+    });
+
+    this.filteredActors = filtered;
+    this.isLoading = false;
   }
+
+  clearFilters() {
+    this.selectedGenre = '';
+    this.selectedAwardType = '';
+    this.sortBy = 'name';
+    this.applyFilters();
+  
+  }
+
+
 }
