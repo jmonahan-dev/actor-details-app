@@ -52,6 +52,8 @@ export class HomePage {
     this.actorService.getActors().subscribe(actors => {
       this.actors = actors;
       this.filteredActors = actors; // Initialize filtered actors
+      this.updateFilterOptions();
+      this.isLoading = false;
       console.log('Loaded actors:', actors);
     });
   }
