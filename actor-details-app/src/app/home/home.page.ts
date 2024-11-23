@@ -90,5 +90,19 @@ export class HomePage {
         actor.movies.some(movie => movie.title.toLowerCase().includes(searchQuery))
       );
     }
+
+    // Apply genre filter
+    if (this.selectedGenre) {
+      filtered = filtered.filter(actor => 
+        actor.genres.includes(this.selectedGenre)
+      );
+    }
+
+    // Apply award filter
+    if (this.selectedAwardType) {
+      filtered = filtered.filter(actor => 
+        actor.awards.some(award => award.category === this.selectedAwardType)
+      );
+    }
   }
 }
