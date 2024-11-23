@@ -14,6 +14,8 @@ export class StorageService {
   }
 
   async getActors(): Promise<Actor[]> { 
+    const { value } = await Preferences.get({ key: 'actors' });
+    return value ? JSON.parse(value) : [];
   }
 
   constructor() { }
