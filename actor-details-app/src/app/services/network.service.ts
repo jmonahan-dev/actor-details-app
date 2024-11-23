@@ -20,4 +20,8 @@ export class NetworkService {
       this.isOnline.next(status.connected);
     });
   }
+
+  public getCurrentStatus(): boolean {
+    return this.isOnline.value;
+  }
 }
