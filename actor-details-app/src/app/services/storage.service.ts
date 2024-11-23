@@ -18,5 +18,8 @@ export class StorageService {
     return value ? JSON.parse(value) : [];
   }
 
+  async saveAiInsights(actorId: string, insights: string) {
+  }
+
   constructor() { }
 }
