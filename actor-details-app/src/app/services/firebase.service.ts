@@ -69,8 +69,8 @@ export class FirebaseService {
           { name: 'Academy Award', year: 1994, category: 'Best Actor' }
         ],
         socialMedia: {
-          twitter: '@tomhanks',
-          instagram: '@tomhanks'
+          twitter: 'https://x.com/tomhanks?lang=en',
+          instagram: 'https://www.instagram.com/tomhanks/?hl=en'
         }
       },
       {
@@ -89,8 +89,8 @@ export class FirebaseService {
           { name: 'Academy Award Nomination', year: 2016, category: 'Best Supporting Actor' }
         ],
         socialMedia: {
-          twitter: '@tomhardy',
-          instagram: '@tomhardy'
+          twitter: 'https://x.com/rtomhardy?lang=en',
+          instagram: 'https://www.instagram.com/tomhardy/?hl=en'
         }
       },
       {
@@ -108,8 +108,8 @@ export class FirebaseService {
           { name: 'Academy Award', year: 2016, category: 'Best Actor' }
         ],
         socialMedia: {
-          twitter: '@leodicaprio',
-          instagram: '@leonardodicaprio'
+          twitter: 'lehttps://x.com/leodicaprio?lang=enodicaprio',
+          instagram: 'https://www.instagram.com/leonardodicaprio/?hl=en'
         }
       },
       {
@@ -126,8 +126,8 @@ export class FirebaseService {
           { name: 'Academy Award', year: 2005, category: 'Best Supporting Actor' }
         ],
         socialMedia: {
-          twitter: '@morgan_freeman',
-          instagram: '@morganfreeman'
+          twitter: 'https://x.com/morgan_freeman?lang=en',
+          instagram: 'https://www.instagram.com/morganfreeman/?hl=en'
         }
       },
       {
@@ -144,7 +144,7 @@ export class FirebaseService {
           { name: 'Academy Award', year: 2013, category: 'Best Actress' }
         ],
         socialMedia: {
-          instagram: '@jenniferlawrence'
+          message: 'Jennifer Lawrence does not maintain any public social media accounts, preferring to maintain her privacy.'
         }
       },
       {
@@ -162,8 +162,8 @@ export class FirebaseService {
           { name: 'Teen Choice Award', year: 2009, category: 'Choice Female Hottie' }
         ],
         socialMedia: {
-          twitter: '@meganfox',
-          instagram: '@meganfox'
+          twitter: 'https://x.com/meganfox?lang=en',
+          instagram: 'https://www.instagram.com/meganfox/'
         }
       },
       {
@@ -181,8 +181,7 @@ export class FirebaseService {
           { name: 'BAFTA', year: 2004, category: 'Best Actress' }
         ],
         socialMedia: {
-          twitter: '@scarlett_jo',
-          instagram: '@scarlettjohansson'
+          message: 'Scarlett Johansson is not active on social media platforms and has spoken about choosing to stay off social media to maintain privacy.'
         }
       },
       {
@@ -200,8 +199,8 @@ export class FirebaseService {
           { name: 'Golden Globe', year: 2010, category: 'Best Actor' }
         ],
         socialMedia: {
-          twitter: '@RobertDowneyJr',
-          instagram: '@robertdowneyjr'
+          twitter: 'https://x.com/robertdowneyjr?lang=en',
+          instagram: 'https://www.instagram.com/robertdowneyjr/?hl=en'
         }
       },
       {
@@ -219,8 +218,7 @@ export class FirebaseService {
           { name: 'Academy Award Nomination', year: 2018, category: 'Best Actress' }
         ],
         socialMedia: {
-          twitter: '@margotrobbie',
-          instagram: '@margotrobbie'
+          message: 'Margot Robbie has chosen not to have public social media accounts, preferring to keep her personal life private.'
         }
       },
       {
@@ -238,8 +236,7 @@ export class FirebaseService {
           { name: 'Academy Award', year: 2002, category: 'Best Actor' }
         ],
         socialMedia: {
-          twitter: '@denzelwashington',
-          instagram: '@denzelwashington'
+          twitter: 'https://x.com/officiaidenzei?lang=en',
         }
       },
       {
@@ -257,8 +254,7 @@ export class FirebaseService {
           { name: 'Academy Award', year: 2017, category: 'Best Actress' }
         ],
         socialMedia: {
-          twitter: '@emmastone',
-          instagram: '@emmastone'
+          twitter: 'https://x.com/stoneemma_?lang=en',
         }
       },
       {
@@ -276,8 +272,8 @@ export class FirebaseService {
           { name: 'People\'s Choice Award', year: 2013, category: 'Favorite Action Movie Star' }
         ],
         socialMedia: {
-          twitter: '@chrishemsworth',
-          instagram: '@chrishemsworth'
+          twitter: 'https://x.com/chrishemsworth?lang=en',
+          instagram: 'https://www.instagram.com/chrishemsworth/?hl=en'
         }
       }
     ];

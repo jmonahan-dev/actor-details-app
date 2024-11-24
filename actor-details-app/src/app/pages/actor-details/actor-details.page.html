@@ -1,37 +1,92 @@
-<!-- src/app/pages/actor-details/actor-details.page.html -->
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/"></ion-back-button>
     </ion-buttons>
-    <ion-title>{{actor?.name}}</ion-title>
+    <ion-title>{{actor?.name || 'Loading...'}}</ion-title>
+    @if (actor) {
+      <ion-buttons slot="end">
+        <ion-button (click)="shareActor()">
+          <ion-icon name="share-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    }
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
-  @if (actor) {
+  @if (isLoading) {
     <ion-card>
-      <img [src]="actor.imageUrl" [alt]="actor.name">
+      <ion-skeleton-text animated style="width: 100%; height: 200px;"></ion-skeleton-text>
+      <ion-card-header>
+        <ion-skeleton-text animated style="width: 60%"></ion-skeleton-text>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-skeleton-text animated style="width: 100%"></ion-skeleton-text>
+        <ion-skeleton-text animated style="width: 90%"></ion-skeleton-text>
+      </ion-card-content>
+    </ion-card>
+  } @else if (error) {
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title color="danger">Error Loading Actor</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{error}}</p>
+        <ion-button (click)="retry()">Try Again</ion-button>
+      </ion-card-content>
+    </ion-card>
+  } @else if (actor) {
+    <ion-card>
+      <img [src]="actor.imageUrl || ''" [alt]="actor.name || ''">
       <ion-card-header>
         <ion-card-title>{{actor.name}}</ion-card-title>
+        <ion-card-subtitle>Born: {{actor.birthDate | date}}</ion-card-subtitle>
       </ion-card-header>
       <ion-card-content>
         <p>{{actor.biography}}</p>
-        <p><strong>Birth Date:</strong> {{actor.birthDate}}</p>
       </ion-card-content>
     </ion-card>
 
+    <!-- AI Insights -->
     <ion-card>
       <ion-card-header>
-        <ion-card-title>Movies</ion-card-title>
+        <ion-card-title>AI Insights</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        @if (isLoadingInsights) {
+          <ion-spinner></ion-spinner>
+        } @else if (aiInsights) {
+          <div [innerHTML]="aiInsights"></div>
+        } @else {
+          <ion-button (click)="loadAiInsights()">
+            Generate AI Insights
+          </ion-button>
+        }
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Movies -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Filmography</ion-card-title>
       </ion-card-header>
       <ion-card-content>
         <ion-list>
-          @for (movie of actor.movies; track movie.id) {
+          @if (actor.movies.length) {
+            @for (movie of actor.movies; track movie.id) {
+              <ion-item>
+                <ion-label>
+                  <h2>{{movie?.title}} ({{movie?.year}})</h2>
+                  <p>Role: {{movie?.role}}</p>
+                  <p>Genre: {{movie?.genre}}</p>
+                </ion-label>
+              </ion-item>
+            }
+          } @else {
             <ion-item>
-              <ion-label>
-                <h2>{{movie.title}} ({{movie.year}})</h2>
-                <p>Role: {{movie.role}}</p>
+              <ion-label color="medium">
+                <p>No movies available</p>
               </ion-label>
             </ion-item>
           }
@@ -39,17 +94,26 @@
       </ion-card-content>
     </ion-card>
 
+    <!-- Awards -->
     <ion-card>
       <ion-card-header>
         <ion-card-title>Awards</ion-card-title>
       </ion-card-header>
       <ion-card-content>
         <ion-list>
-          @for (award of actor.awards; track award.name) {
+          @if (actor.awards.length) {
+            @for (award of actor.awards; track award.name) {
+              <ion-item>
+                <ion-label>
+                  <h2>{{award?.name}}</h2>
+                  <p>{{award?.category}} ({{award?.year}})</p>
+                </ion-label>
+              </ion-item>
+            }
+          } @else {
             <ion-item>
-              <ion-label>
-                <h2>{{award.name}}</h2>
-                <p>{{award.category}} ({{award.year}})</p>
+              <ion-label color="medium">
+                <p>No awards available</p>
               </ion-label>
             </ion-item>
           }
@@ -57,34 +121,54 @@
       </ion-card-content>
     </ion-card>
   }
-  <ion-card>
-    <ion-card-header>
-      <ion-card-title>Similar Actors</ion-card-title>
-      <ion-card-subtitle>AI Recommended</ion-card-subtitle>
-    </ion-card-header>
-    <ion-card-content>
-      <ion-list>
-        @for (actor of similarActors; track actor.id) {
-          <ion-item [routerLink]="['/actor', actor.id]">
-            <ion-avatar slot="start">
-              <img [src]="actor.imageUrl" [alt]="actor.name">
-            </ion-avatar>
-            <ion-label>
-              <h2>{{actor.name}}</h2>
-              <p>{{actor.movies.length}} movies</p>
-            </ion-label>
-          </ion-item>
-        }
-      </ion-list>
-    </ion-card-content>
-  </ion-card>
 
-  <ion-card>
-    <ion-card-header>
-      <ion-card-title>AI Insights</ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      <div [innerHTML]="aiInsights"></div>
-    </ion-card-content>
-  </ion-card>
+  <!-- Social Media -->
+  @if (actor && actor.socialMedia) {
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Social Media</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          @if (actor.socialMedia.twitter) {
+            <ion-item button href="https://twitter.com/{{(actor.socialMedia.twitter || '').replace('@', '')}}" target="_blank">
+              <ion-icon name="logo-twitter" slot="start" color="primary"></ion-icon>
+              <ion-label>
+                <h2>Twitter</h2>
+                <p>{{actor.socialMedia.twitter}}</p>
+              </ion-label>
+            </ion-item>
+          }
+
+          @if (actor.socialMedia.instagram) {
+            <ion-item button href="https://instagram.com/{{(actor.socialMedia.instagram || '').replace('@', '')}}" target="_blank">
+              <ion-icon name="logo-instagram" slot="start" color="primary"></ion-icon>
+              <ion-label>
+                <h2>Instagram</h2>
+                <p>{{actor.socialMedia.instagram}}</p>
+              </ion-label>
+            </ion-item>
+          }
+
+          @if (actor.socialMedia.facebook) {
+            <ion-item button href="https://facebook.com/{{(actor.socialMedia.facebook || '').replace('@', '')}}" target="_blank">
+              <ion-icon name="logo-facebook" slot="start" color="primary"></ion-icon>
+              <ion-label>
+                <h2>Facebook</h2>
+                <p>{{actor.socialMedia.facebook}}</p>
+              </ion-label>
+            </ion-item>
+          }
+
+          @if (!actor.socialMedia.twitter && !actor.socialMedia.instagram && !actor.socialMedia.facebook) {
+            <ion-item>
+              <ion-label color="medium">
+                <p>No social media accounts available</p>
+              </ion-label>
+            </ion-item>
+          }
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  }
 </ion-content>
