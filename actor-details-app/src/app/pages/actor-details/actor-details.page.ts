@@ -81,19 +81,23 @@ export class ActorDetailsPage implements OnInit {
     });
   }
 
+  async loadAiInsights() {
+    if (!this.actor) return;
+
+    this.isLoadingInsights = true;
+    try {
+      this.aiInsights = await this.geminiService.getActorInsights(this.actor.name);
+      await this.errorHandler.showSuccess('AI insights generated successfully');
+    } catch (error) {
+      this.errorHandler.handleError(error, 'Failed to generate AI insights');
+    } finally {
+      this.isLoadingInsights = false;
+    }
+  }
+
   private loadSimilarActors(actor: Actor) {
     this.aiRecommendationService.getSimilarActors(actor).subscribe(actors => {
       this.similarActors = actors;
     });
   }
-
-
-  private async loadAiInsights(actorName: string) {
-    try {
-      this.aiInsights = await this.geminiService.getActorInsights(actorName);
-    } catch (error) {
-      console.error('Error loading AI insights:', error);
-    }
-  }
-
 }
