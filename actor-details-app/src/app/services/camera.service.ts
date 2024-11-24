@@ -17,5 +17,10 @@ export class CameraService {
         resultType: CameraResultType.Uri,
         source: CameraSource.Camera
       });
+  
+    } catch (error) {
+      console.error('Error taking picture:', error);
+      throw error;
+    }
   }
 }
