@@ -95,9 +95,9 @@ export class ActorDetailsPage implements OnInit {
     }
   }
 
-  private loadSimilarActors(actor: Actor) {
-    this.aiRecommendationService.getSimilarActors(actor).subscribe(actors => {
-      this.similarActors = actors;
-    });
+  async shareActor() {
+    if (!this.actor) return;
   }
+
+  
 }
