@@ -66,6 +66,25 @@
       </ion-card-content>
     </ion-card>
 
+    <!-- Comparison -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Compare Yourself</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-button expand="block" (click)="takeSelfie()">
+          <ion-icon name="camera" slot="start"></ion-icon>
+          Take Comparison Photo
+        </ion-button>
+        @if (selfieImage) {
+          <div class="comparison-container">
+            <img [src]="selfieImage" alt="Your photo" class="comparison-image">
+            <img [src]="actor.imageUrl" alt="Actor photo" class="comparison-image">
+          </div>
+        }
+      </ion-card-content>
+    </ion-card>
+
     <!-- Movies -->
     <ion-card>
       <ion-card-header>

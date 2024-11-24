@@ -9,6 +9,7 @@ import { AiRecommendationService } from '../../services/ai-recommendation.servic
 import { GeminiService } from '../../services/gemini.service';
 import { ErrorHandlerService } from '../../services/error-handler.service';
 import { catchError, finalize } from 'rxjs/operators';
+import { CameraService } from '../../services/camera.service';
 
 
 
@@ -47,13 +48,15 @@ export class ActorDetailsPage implements OnInit {
   isLoading = true;
   isLoadingInsights = false;
   error?: string;
+  selfieImage?: string;
 
   constructor(
     private route: ActivatedRoute,
     private actorService: ActorService,
     private aiRecommendationService: AiRecommendationService,
     private geminiService: GeminiService,
-    private errorHandler: ErrorHandlerService
+    private errorHandler: ErrorHandlerService,
+    private cameraService: CameraService
   ) {}
 
 
@@ -116,6 +119,16 @@ export class ActorDetailsPage implements OnInit {
   retry() {
     this.error = undefined;
     this.loadActor();
+  }
+
+  async takeSelfie() {
+    try {
+      const image = await this.cameraService.takePicture();
+      this.selfieImage = image;
+      this.errorHandler.showSuccess('Photo taken successfully!');
+    } catch (error) {
+      this.errorHandler.handleError(error, 'Failed to take photo');
+    }
   }
 
 }
