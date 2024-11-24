@@ -24,4 +24,14 @@ export class ErrorHandlerService {
     });
     await toast.present();
   }
+
+  async showSuccess(message: string) {
+    const toast = await this.toastController.create({
+      message: message,
+      duration: 2000,
+      position: 'top',
+      color: 'success'
+    });
+    await toast.present();
+  }
 }

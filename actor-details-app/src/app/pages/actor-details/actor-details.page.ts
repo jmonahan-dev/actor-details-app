@@ -8,6 +8,8 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AiRecommendationService } from '../../services/ai-recommendation.service';
 import { GeminiService } from '../../services/gemini.service';
 import { ErrorHandlerService } from '../../services/error-handler.service';
+import { catchError, finalize } from 'rxjs/operators';
+
 
 
 @Component({
@@ -50,17 +52,33 @@ export class ActorDetailsPage implements OnInit {
     private errorHandler: ErrorHandlerService
   ) {}
 
+
   ngOnInit() {
+    this.loadActor();
+  }
+
+  private loadActor() {
     const id = this.route.snapshot.paramMap.get('id');
-    if (id) {
-      this.actorService.getActorById(id).subscribe(actor => {
-        this.actor = actor;
-        if (actor) {
-          this.loadSimilarActors(actor);
-          this.loadAiInsights(actor.name);
-        }
-      });
+    if (!id) {
+      this.error = 'Actor ID not found';
+      return;
     }
+
+    this.isLoading = true;
+    this.actorService.getActorById(id).pipe(
+      catchError(error => {
+        this.error = 'Failed to load actor details';
+        this.errorHandler.handleError(error);
+        throw error;
+      }),
+      finalize(() => this.isLoading = false)
+    ).subscribe(actor => {
+      if (actor) {
+        this.actor = actor;
+      } else {
+        this.error = 'Actor not found';
+      }
+    });
   }
 
   private loadSimilarActors(actor: Actor) {
