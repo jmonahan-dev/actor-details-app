@@ -17,6 +17,7 @@ export class CameraService {
         resultType: CameraResultType.Uri,
         source: CameraSource.Camera
       });
+      return image.webPath;
   
     } catch (error) {
       console.error('Error taking picture:', error);
