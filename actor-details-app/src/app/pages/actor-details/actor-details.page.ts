@@ -109,5 +109,9 @@ export class ActorDetailsPage implements OnInit {
     }
   }
 
+  retry() {
+    this.error = undefined;
+    this.loadActor();
+  }
 
 }
