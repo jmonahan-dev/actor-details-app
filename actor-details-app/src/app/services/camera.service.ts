@@ -26,6 +26,29 @@ export class CameraService {
         console.error('Error taking picture:', error);
         throw error;
       }
-    } 
+    } else {
+      // Web fallback
+      return new Promise((resolve, reject) => {
+        const fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.accept = 'image/*';
+
+        fileInput.onchange = (e: any) => {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = () => {
+              resolve(reader.result as string);
+            };
+            reader.onerror = (error) => {
+              reject(error);
+            };
+            reader.readAsDataURL(file);
+          }
+        };
+
+        fileInput.click();
+      });
+    }
   }
 }

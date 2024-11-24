@@ -121,7 +121,7 @@ export class ActorDetailsPage implements OnInit {
     this.loadActor();
   }
 
-  async takeSelfie() {
+  async takePicture() {
     try {
       const image = await this.cameraService.takePicture();
       this.selfieImage = image;

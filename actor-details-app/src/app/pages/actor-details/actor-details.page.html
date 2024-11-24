@@ -69,17 +69,27 @@
     <!-- Comparison -->
     <ion-card>
       <ion-card-header>
-        <ion-card-title>Compare Yourself</ion-card-title>
+        <ion-card-title>
+          <ion-icon name="camera-outline"></ion-icon>
+          Photo Comparison
+        </ion-card-title>
       </ion-card-header>
       <ion-card-content>
-        <ion-button expand="block" (click)="takeSelfie()">
+        <ion-button expand="block" (click)="takePicture()">
           <ion-icon name="camera" slot="start"></ion-icon>
-          Take Comparison Photo
+          Take Photo
         </ion-button>
+        
         @if (selfieImage) {
           <div class="comparison-container">
-            <img [src]="selfieImage" alt="Your photo" class="comparison-image">
-            <img [src]="actor.imageUrl" alt="Actor photo" class="comparison-image">
+            <div class="image-container">
+              <h3>Your Photo</h3>
+              <img [src]="selfieImage" alt="Your photo">
+            </div>
+            <div class="image-container">
+              <h3>{{actor.name}}</h3>
+              <img [src]="actor.imageUrl" alt="Actor photo">
+            </div>
           </div>
         }
       </ion-card-content>
