@@ -97,7 +97,17 @@ export class ActorDetailsPage implements OnInit {
 
   async shareActor() {
     if (!this.actor) return;
+  
+    try {
+      await navigator.share({
+        title: this.actor.name,
+        text: this.actor.biography,
+        url: window.location.href
+      });
+    } catch (error) {
+      this.errorHandler.handleError(error, 'Failed to share actor');
+    }
   }
 
-  
+
 }
