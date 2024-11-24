@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { FirebaseService } from './firebase.service';
 
 
 export interface Rating {
@@ -15,5 +16,5 @@ export interface Rating {
 })
 export class RatingsService {
 
-  constructor() { }
+  constructor(private firebaseService: FirebaseService) { }
 }
