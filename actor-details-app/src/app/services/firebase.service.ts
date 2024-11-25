@@ -9,7 +9,7 @@ import { Actor } from '../models/actor.interface';
 })
 export class FirebaseService {
   private app = initializeApp(environment.firebaseConfig);
-  private db = getFirestore(this.app);
+  public db = getFirestore(this.app);
 
   constructor() { }
 

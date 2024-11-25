@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { FirebaseService } from './firebase.service';
+import { collection } from 'firebase/firestore';
 
 
 export interface Rating {
@@ -18,6 +19,12 @@ export class RatingsService {
 
   constructor(private firebaseService: FirebaseService) { }
 
+  get db() {
+    return this.firebaseService.db;
+  }
+
   async addRating(rating: Rating): Promise<void> {
+    const ratingCollection = collection(this.firebaseService.db, 'ratings');
+
   }
 }
