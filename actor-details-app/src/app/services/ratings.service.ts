@@ -34,8 +34,9 @@ export class RatingsService {
         console.error('Error adding rating:', error);
         throw error;
       }
-  
+  }
 
-
+  async getRatingsForActor(actorId: string): Promise<Rating[]> {
+    return [];
   }
 }
