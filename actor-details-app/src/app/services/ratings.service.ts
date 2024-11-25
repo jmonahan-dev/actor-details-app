@@ -37,14 +37,18 @@ export class RatingsService {
   }
 
   async getRatingsForActor(actorId: string): Promise<Rating[]> {
-    const q = query(
-      collection(this.firebaseService.db, 'ratings'),
-      where('actorId', '==', actorId),
-      orderBy('date', 'desc')
-    );
-    const snapshot = await getDocs(q);
-      return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Rating));
-
+    try {
+      const q = query(
+        collection(this.firebaseService.db, 'ratings'),
+        where('actorId', '==', actorId),
+        orderBy('date', 'desc')
+      );
+      const snapshot = await getDocs(q);
+        return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Rating));
+      } catch (error) {
+        console.error('Error getting ratings:', error);
+        throw error;
+      }
   }
 
   async getAverageRating(actorId: string): Promise<number> {
