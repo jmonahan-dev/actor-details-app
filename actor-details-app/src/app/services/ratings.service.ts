@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { FirebaseService } from './firebase.service';
-import { collection, query, where, orderBy, addDoc } from 'firebase/firestore';
+import { collection, query, where, orderBy, addDoc, getDocs } from 'firebase/firestore';
 
 
 export interface Rating {
@@ -42,7 +42,8 @@ export class RatingsService {
       where('actorId', '==', actorId),
       orderBy('date', 'desc')
     );
+    const snapshot = await getDocs(q);
+      return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Rating));
 
-    return [];
   }
 }
