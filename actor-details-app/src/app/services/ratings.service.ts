@@ -17,4 +17,7 @@ export interface Rating {
 export class RatingsService {
 
   constructor(private firebaseService: FirebaseService) { }
+
+  async addRating(rating: Rating): Promise<void> {
+  }
 }
