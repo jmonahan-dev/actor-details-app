@@ -10,7 +10,7 @@ import { GeminiService } from '../../services/gemini.service';
 import { ErrorHandlerService } from '../../services/error-handler.service';
 import { catchError, finalize } from 'rxjs/operators';
 import { CameraService } from '../../services/camera.service';
-
+import { RatingsService, Rating } from '../../services/ratings.service';
 
 
 @Component({
@@ -49,6 +49,16 @@ export class ActorDetailsPage implements OnInit {
   isLoadingInsights = false;
   error?: string;
   selfieImage?: string;
+  newRating: Rating = {
+    actorId: '',
+    rating: 3,
+    comment: '',
+    userName: '',
+    date: new Date()
+  };
+  ratings: Rating[] = [];
+  averageRating: number = 0;
+
 
   constructor(
     private route: ActivatedRoute,
@@ -129,6 +139,9 @@ export class ActorDetailsPage implements OnInit {
     } catch (error) {
       this.errorHandler.handleError(error, 'Failed to take photo');
     }
+  }
+
+  private async loadRatings() {
   }
 
 }
