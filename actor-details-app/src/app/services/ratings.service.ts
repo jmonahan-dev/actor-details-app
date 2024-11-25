@@ -48,6 +48,9 @@ export class RatingsService {
   }
 
   async getAverageRating(actorId: string): Promise<number> {
-    return 0;
+    const ratings = await this.getRatingsForActor(actorId);
+    if (ratings.length === 0) return 0;
+    const sum = ratings.reduce((acc, curr) => acc + curr.rating, 0);
+    return sum / ratings.length;
   }
 }
