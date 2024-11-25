@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { FirebaseService } from './firebase.service';
-import { collection, addDoc } from 'firebase/firestore';
+import { collection, query, where, orderBy, addDoc } from 'firebase/firestore';
 
 
 export interface Rating {
@@ -37,6 +37,12 @@ export class RatingsService {
   }
 
   async getRatingsForActor(actorId: string): Promise<Rating[]> {
+    const q = query(
+      collection(this.firebaseService.db, 'ratings'),
+      where('actorId', '==', actorId),
+      orderBy('date', 'desc')
+    );
+
     return [];
   }
 }
