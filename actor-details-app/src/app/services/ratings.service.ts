@@ -46,4 +46,8 @@ export class RatingsService {
       return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Rating));
 
   }
+
+  async getAverageRating(actorId: string): Promise<number> {
+    return 0;
+  }
 }
