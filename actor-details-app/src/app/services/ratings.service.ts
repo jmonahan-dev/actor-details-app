@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { FirebaseService } from './firebase.service';
-import { collection } from 'firebase/firestore';
+import { collection, addDoc } from 'firebase/firestore';
 
 
 export interface Rating {
@@ -25,6 +25,11 @@ export class RatingsService {
 
   async addRating(rating: Rating): Promise<void> {
     const ratingCollection = collection(this.firebaseService.db, 'ratings');
+    await addDoc(ratingCollection, {
+      ...rating,
+      date: new Date()
+    });
+
 
   }
 }
