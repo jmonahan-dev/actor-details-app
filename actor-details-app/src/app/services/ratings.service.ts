@@ -24,11 +24,17 @@ export class RatingsService {
   }
 
   async addRating(rating: Rating): Promise<void> {
-    const ratingCollection = collection(this.firebaseService.db, 'ratings');
-    await addDoc(ratingCollection, {
-      ...rating,
-      date: new Date()
-    });
+    try {
+      const ratingCollection = collection(this.firebaseService.db, 'ratings');
+      await addDoc(ratingCollection, {
+        ...rating,
+        date: new Date()
+      });
+      }catch (error) {
+        console.error('Error adding rating:', error);
+        throw error;
+      }
+  
 
 
   }
