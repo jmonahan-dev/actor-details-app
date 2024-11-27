@@ -219,7 +219,34 @@
         <ion-input name="userName" [(ngModel)]="newRating.userName" required></ion-input>
       </ion-item>
 
+      <ion-item>
+        <ion-label position="stacked">Rating</ion-label>
+        <ion-range name="rating"
+                  [(ngModel)]="newRating.rating"
+                  min="1"
+                  max="5"
+                  step="1"
+                  snaps="true"
+                  color="warning">
+          <ion-icon slot="start" name="star-outline"></ion-icon>
+          <ion-icon slot="end" name="star"></ion-icon>
+        </ion-range>
+      </ion-item>
     
+      <ion-item>
+        <ion-label position="stacked">Comment</ion-label>
+        <ion-textarea name="comment"
+                     [(ngModel)]="newRating.comment"
+                     required
+                     rows="3"
+                     placeholder="Share your thoughts...">
+        </ion-textarea>
+      </ion-item>
+
+      <ion-button type="submit" expand="block" margin-top>
+        Submit Review
+      </ion-button>
+    </form>
     
   </ion-card>
 </ion-content>
