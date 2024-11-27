@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonBackButton, IonButtons, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonCardSubtitle, IonAvatar, IonButton, IonSpinner, IonSkeletonText, IonIcon, IonListHeader } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonBackButton, IonButtons, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonCardSubtitle, IonAvatar, IonButton, IonSpinner, IonSkeletonText, IonIcon, IonListHeader, IonRange, IonTextarea, IonInput } from '@ionic/angular/standalone';
 import { ActorService } from '../../services/actor.service';
 import { Actor } from '../../models/actor.interface';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -41,7 +41,10 @@ import { Timestamp } from 'firebase/firestore';
     IonSkeletonText,
     IonIcon,
     IonListHeader,
-    RouterLink
+    RouterLink,
+    IonRange,
+    IonTextarea,
+    IonInput
   ]
 })
 export class ActorDetailsPage implements OnInit {
@@ -189,7 +192,6 @@ export class ActorDetailsPage implements OnInit {
     } catch (error) {
       this.errorHandler.handleError(error, 'Error submitting rating');
     }
-
   }
 
 }

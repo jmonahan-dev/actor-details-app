@@ -201,6 +201,7 @@
     </ion-card>
   }
 
+  <!-- Reviews Section -->
   <ion-card>
     <ion-card-header>
       <ion-card-title>Ratings & Reviews</ion-card-title>
@@ -279,57 +280,6 @@
             </ion-label>
           </ion-item>
         }
-      </ion-list>
-    </ion-card-content>
-  </ion-card>
-
-  <!-- Reviews Section -->
-  <ion-card>
-    <ion-card-header>
-      <ion-card-title>Reviews</ion-card-title>
-      <ion-card-subtitle>Average Rating: {{ averageRating | number:'1.1-1' }} / 5</ion-card-subtitle>
-    </ion-card-header>
-
-    <ion-card-content>
-      <!-- Add Review Form -->
-      <form #ratingForm="ngForm" (ngSubmit)="submitRating(ratingForm)">
-        <ion-item>
-          <ion-label position="stacked">Your Name</ion-label>
-          <ion-input type="text" [(ngModel)]="newRating.userName" name="userName" required></ion-input>
-        </ion-item>
-
-        <ion-item>
-          <ion-label position="stacked">Rating</ion-label>
-          <ion-range [(ngModel)]="newRating.rating" name="rating" min="1" max="5" step="1" snaps="true">
-            <ion-icon slot="start" name="star-outline"></ion-icon>
-            <ion-icon slot="end" name="star"></ion-icon>
-          </ion-range>
-        </ion-item>
-
-        <ion-item>
-          <ion-label position="stacked">Comment</ion-label>
-          <ion-textarea [(ngModel)]="newRating.comment" name="comment" required></ion-textarea>
-        </ion-item>
-
-        <ion-button type="submit" expand="block" [disabled]="!ratingForm.valid">
-          Submit Review
-        </ion-button>
-      </form>
-
-      <!-- Reviews List -->
-      <ion-list-header>
-        <ion-label>Previous Reviews</ion-label>
-      </ion-list-header>
-
-      <ion-list>
-        <ion-item *ngFor="let rating of ratings">
-          <ion-label>
-            <h3>{{ rating.userName }}</h3>
-            <p>Rating: {{ rating.rating }}/5</p>
-            <p>{{ rating.comment }}</p>
-            <p class="review-date">{{ rating.date | date:'medium' }}</p>
-          </ion-label>
-        </ion-item>
       </ion-list>
     </ion-card-content>
   </ion-card>
