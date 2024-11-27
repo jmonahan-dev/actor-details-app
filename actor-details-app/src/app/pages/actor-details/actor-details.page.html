@@ -212,41 +212,74 @@
       }
     </ion-card-header>
 
-    <!-- Add Rating Form -->
-    <form #ratingForm="ngForm" (ngSubmit)="submitRating(ratingForm)">
-      <ion-item>
-        <ion-label position="stacked">Your Name</ion-label>
-        <ion-input name="userName" [(ngModel)]="newRating.userName" required></ion-input>
-      </ion-item>
+    <ion-card-content>
+      <!-- Add Rating Form -->
+      <form #ratingForm="ngForm" (ngSubmit)="submitRating(ratingForm)">
+        <ion-item>
+          <ion-label position="stacked">Your Name</ion-label>
+          <ion-input type="text" name="userName" [(ngModel)]="newRating.userName" required></ion-input>
+        </ion-item>
 
-      <ion-item>
-        <ion-label position="stacked">Rating</ion-label>
-        <ion-range name="rating"
-                  [(ngModel)]="newRating.rating"
-                  min="1"
-                  max="5"
-                  step="1"
-                  snaps="true"
-                  color="warning">
-          <ion-icon slot="start" name="star-outline"></ion-icon>
-          <ion-icon slot="end" name="star"></ion-icon>
-        </ion-range>
-      </ion-item>
-    
-      <ion-item>
-        <ion-label position="stacked">Comment</ion-label>
-        <ion-textarea name="comment"
-                     [(ngModel)]="newRating.comment"
-                     required
-                     rows="3"
-                     placeholder="Share your thoughts...">
-        </ion-textarea>
-      </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Rating</ion-label>
+          <ion-range name="rating"
+                    [(ngModel)]="newRating.rating"
+                    min="1"
+                    max="5"
+                    step="1"
+                    snaps="true"
+                    color="warning">
+            <ion-icon slot="start" name="star-outline"></ion-icon>
+            <ion-icon slot="end" name="star"></ion-icon>
+          </ion-range>
+        </ion-item>
+      
+        <ion-item>
+          <ion-label position="stacked">Comment</ion-label>
+          <ion-textarea name="comment"
+                       [(ngModel)]="newRating.comment"
+                       required
+                       rows="3"
+                       placeholder="Share your thoughts...">
+          </ion-textarea>
+        </ion-item>
 
-      <ion-button type="submit" expand="block" margin-top>
-        Submit Review
-      </ion-button>
-    </form>
-    
+        <ion-button type="submit" expand="block" [disabled]="!ratingForm.valid">
+          Submit Review
+        </ion-button>
+      </form>
+
+      <!-- Existing Reviews -->
+      <ion-list>
+        <ion-list-header>
+          <ion-label>Reviews</ion-label>
+        </ion-list-header>
+
+        @if (ratings.length === 0) {
+          <ion-item>
+            <ion-label color="medium">
+              No reviews yet. Be the first to review!
+            </ion-label>
+          </ion-item>
+        }
+
+        @for (rating of ratings; track rating.id) {
+          <ion-item>
+            <ion-label>
+              <h2>{{rating.userName}}</h2>
+              <p>
+                @for (star of [1,2,3,4,5]; track star) {
+                  <ion-icon [name]="star <= rating.rating ? 'star' : 'star-outline'"
+                           color="warning">
+                  </ion-icon>
+                }
+              </p>
+              <p>{{rating.comment}}</p>
+              <p class="date">{{rating.date | date:'medium'}}</p>
+            </ion-label>
+          </ion-item>
+        }
+      </ion-list>
+    </ion-card-content>
   </ion-card>
 </ion-content>

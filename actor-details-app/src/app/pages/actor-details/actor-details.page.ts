@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonBackButton, IonButtons, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonCardSubtitle, IonAvatar, IonButton, IonSpinner, IonSkeletonText, IonIcon } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonBackButton, IonButtons, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonCardSubtitle, IonAvatar, IonButton, IonSpinner, IonSkeletonText, IonIcon, IonListHeader } from '@ionic/angular/standalone';
 import { ActorService } from '../../services/actor.service';
 import { Actor } from '../../models/actor.interface';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -40,6 +40,7 @@ import { Timestamp } from 'firebase/firestore';
     IonSpinner,
     IonSkeletonText,
     IonIcon,
+    IonListHeader,
     RouterLink
   ]
 })
