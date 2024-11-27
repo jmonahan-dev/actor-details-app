@@ -200,4 +200,17 @@
       </ion-card-content>
     </ion-card>
   }
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Ratings & Reviews</ion-card-title>
+      @if (averageRating > 0) {
+        <ion-card-subtitle>
+          Average Rating: {{averageRating | number:'1.1-1'}} / 5
+          <ion-icon name="star" color="warning"></ion-icon>
+        </ion-card-subtitle>
+      }
+    </ion-card-header>
+  
+  </ion-card>
 </ion-content>
