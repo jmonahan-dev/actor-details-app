@@ -212,7 +212,13 @@
       }
     </ion-card-header>
 
-    
+    <!-- Add Rating Form -->
+    <form #ratingForm="ngForm" (ngSubmit)="submitRating(ratingForm)">
+      <ion-item>
+        <ion-label position="stacked">Your Name</ion-label>
+        <ion-input name="userName" [(ngModel)]="newRating.userName" required></ion-input>
+      </ion-item>
+
     
     
   </ion-card>
