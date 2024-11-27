@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonBackButton, IonButtons, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonCardSubtitle, IonAvatar, IonButton, IonSpinner, IonSkeletonText, IonIcon } from '@ionic/angular/standalone';
 import { ActorService } from '../../services/actor.service';
 import { Actor } from '../../models/actor.interface';
@@ -20,6 +20,7 @@ import { Timestamp } from 'firebase/firestore';
   styleUrls: ['./actor-details.page.scss'],
   standalone: true,
   imports: [CommonModule,
+    FormsModule,
     IonHeader,
     IonToolbar,
     IonTitle,
@@ -163,6 +164,30 @@ export class ActorDetailsPage implements OnInit {
     return (date as any).toDate?.() || date;
   }
 
+  async submitRating(form: NgForm): Promise<void> {
+    if (!form.valid || !this.actor?.id) return;
 
+    try {
+      await this.ratingsService.addRating({
+        ...this.newRating,
+        actorId: this.actor.id,
+        date: new Date()
+      });
+
+      form.resetForm();
+      this.newRating = {
+        actorId: '',
+        rating: 3,
+        comment: '',
+        userName: '',
+        date: new Date()
+      };
+      await this.loadRatings();
+      this.errorHandler.showSuccess('Rating submitted successfully');
+    } catch (error) {
+      this.errorHandler.handleError(error, 'Error submitting rating');
+    }
+
+  }
 
 }
