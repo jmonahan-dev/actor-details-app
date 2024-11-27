@@ -11,6 +11,7 @@ import { ErrorHandlerService } from '../../services/error-handler.service';
 import { catchError, finalize } from 'rxjs/operators';
 import { CameraService } from '../../services/camera.service';
 import { RatingsService, Rating } from '../../services/ratings.service';
+import { Timestamp } from 'firebase/firestore';
 
 
 @Component({
@@ -66,7 +67,8 @@ export class ActorDetailsPage implements OnInit {
     private aiRecommendationService: AiRecommendationService,
     private geminiService: GeminiService,
     private errorHandler: ErrorHandlerService,
-    private cameraService: CameraService
+    private cameraService: CameraService,
+    private ratingsService: RatingsService
   ) {}
 
 
@@ -142,6 +144,25 @@ export class ActorDetailsPage implements OnInit {
   }
 
   private async loadRatings() {
+    if (!this.actor?.id) return;
+    
+    try {
+      const rawRatings = await this.ratingsService.getRatingsForActor(this.actor.id);
+      this.ratings = rawRatings.map(rating => ({
+        ...rating,
+        date: this.convertToDate(rating.date)
+      }));
+      this.averageRating = await this.ratingsService.getAverageRating(this.actor.id);
+    } catch (error) {
+      console.error('Error loading ratings:', error);
+    }
   }
+
+  private convertToDate(date: Date | Timestamp): Date {
+    if (date instanceof Date) return date;
+    return (date as any).toDate?.() || date;
+  }
+
+
 
 }
