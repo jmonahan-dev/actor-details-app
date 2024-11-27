@@ -76,6 +76,7 @@ export class ActorDetailsPage implements OnInit {
 
   ngOnInit() {
     this.loadActor();
+    this.loadRatings();
   }
 
   private loadActor() {
