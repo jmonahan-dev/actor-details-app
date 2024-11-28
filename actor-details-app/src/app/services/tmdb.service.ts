@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
-
+import { HttpClient } from '@angular/common/http';
 
 
 export interface TMDBPerson {
@@ -19,6 +19,8 @@ export interface TMDBPerson {
 })
 export class TmdbService {
   private apiKey = environment.tmdbApiKey;
+  private baseUrl = 'https://api.themoviedb.org/3';
+  private imageBaseUrl = 'https://image.tmdb.org/t/p/w500';
 
-  constructor() { }
+  constructor(private http: HttpClient) { }
 }
