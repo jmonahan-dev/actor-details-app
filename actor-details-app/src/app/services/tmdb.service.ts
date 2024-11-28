@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
+import { Observable, map } from 'rxjs';
 
 
 export interface TMDBPerson {
@@ -23,4 +24,23 @@ export class TmdbService {
   private imageBaseUrl = 'https://image.tmdb.org/t/p/w500';
 
   constructor(private http: HttpClient) { }
+
+  getPopularActors(page: number = 1): Observable<any> {
+    return this.http.get(`${this.baseUrl}/person/popular`, {
+      params: {
+        api_key: this.apiKey,
+        page: page.toString()
+      }
+    }).pipe(
+      map((response: any) => ({
+        ...response,
+        results: response.results.map((person: any) => ({
+          ...person,
+          profile_path: person.profile_path 
+            ? `${this.imageBaseUrl}${person.profile_path}`
+            : null
+        }))
+      }))
+    );
+  }
 }
