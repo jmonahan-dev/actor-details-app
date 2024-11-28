@@ -43,4 +43,20 @@ export class TmdbService {
       }))
     );
   }
+
+  getActorDetails(id: number): Observable<any> {
+    return this.http.get(`${this.baseUrl}/person/${id}`, {
+      params: {
+        api_key: this.apiKey,
+        append_to_response: 'movie_credits,external_ids'
+      }
+    }).pipe(
+      map((person: any) => ({
+        ...person,
+        profile_path: person.profile_path 
+          ? `${this.imageBaseUrl}${person.profile_path}`
+          : null
+      }))
+    );
+  }
 }
