@@ -13,7 +13,8 @@ export const environment = {
   appId: "1:61835378410:web:a4c6f58f48cd6a8bc4e193",
   measurementId: "G-B9V2P2KQK1"
   },
-  apiKey: 'AIzaSyDYbCPNAHnnXiydGnecdvKIexYzb8ZsYYU'
+  apiKey: 'AIzaSyDYbCPNAHnnXiydGnecdvKIexYzb8ZsYYU',
+  tmdbApiKey: '6d74063167c0542efea172540371043c'
 };
 
 /*

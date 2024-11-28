@@ -1,4 +1,7 @@
 import { Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
+
+
 
 export interface TMDBPerson {
   id: number;
@@ -15,6 +18,7 @@ export interface TMDBPerson {
   providedIn: 'root'
 })
 export class TmdbService {
+  private apiKey = environment.tmdbApiKey;
 
   constructor() { }
 }
