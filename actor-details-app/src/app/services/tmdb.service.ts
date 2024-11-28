@@ -59,4 +59,24 @@ export class TmdbService {
       }))
     );
   }
+
+ 
+  searchActors(query: string): Observable<any> {
+    return this.http.get(`${this.baseUrl}/search/person`, {
+      params: {
+        api_key: this.apiKey,
+        query: query
+      }
+    }).pipe(
+      map((response: any) => ({
+        ...response,
+        results: response.results.map((person: any) => ({
+          ...person,
+          profile_path: person.profile_path 
+            ? `${this.imageBaseUrl}${person.profile_path}`
+            : null
+        }))
+      }))
+    );
+  }
 }
