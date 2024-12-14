@@ -9,6 +9,9 @@ import { Actor } from '../models/actor.interface';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FirebaseService } from '../services/firebase.service';
+import { IonRefresher, IonRefresherContent } from '@ionic/angular/standalone';
+import { chevronDownCircleOutline, starOutline, star } from 'ionicons/icons';
+import { addIcons } from 'ionicons';
 
 @Component({
   selector: 'app-home',
@@ -23,8 +26,10 @@ import { FirebaseService } from '../services/firebase.service';
      IonSpinner,
      IonChip,
      IonIcon,
-     IonButton
-  ],
+     IonButton,
+     IonRefresher,
+     IonRefresherContent
+  ]
 })
 export class HomePage {
 
@@ -43,7 +48,13 @@ export class HomePage {
 
   constructor(private actorService: ActorService,
     private firebaseService: FirebaseService
-  ) {}
+  ) {
+    addIcons({
+      'chevron-down-circle-outline': chevronDownCircleOutline,
+      'star-outline': starOutline,
+      'star': star
+    });
+  }
 
   async ngOnInit() {
     await this.initializeDatabase();
@@ -141,6 +152,15 @@ export class HomePage {
     this.sortBy = 'name';
     this.applyFilters();
   
+  }
+
+  handleRefresh(event: any) {
+    setTimeout(() => {
+      // Reload actors
+      this.loadActors();
+      // Complete the refresher
+      event.target.complete();
+    }, 1500);
   }
 
 
