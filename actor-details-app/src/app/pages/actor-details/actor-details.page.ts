@@ -12,6 +12,8 @@ import { catchError, finalize } from 'rxjs/operators';
 import { CameraService } from '../../services/camera.service';
 import { RatingsService, Rating } from '../../services/ratings.service';
 import { Timestamp } from 'firebase/firestore';
+import { addIcons } from 'ionicons';
+import { shareOutline, starOutline, star, cameraOutline, camera, logoTwitter, logoInstagram, logoFacebook } from 'ionicons/icons';
 
 
 @Component({
@@ -74,7 +76,18 @@ export class ActorDetailsPage implements OnInit {
     private errorHandler: ErrorHandlerService,
     private cameraService: CameraService,
     private ratingsService: RatingsService
-  ) {}
+  ) {
+    addIcons({ 
+      shareOutline, 
+      starOutline, 
+      star, 
+      cameraOutline, 
+      camera, 
+      logoTwitter, 
+      logoInstagram, 
+      logoFacebook 
+    });
+  }
 
 
   ngOnInit() {
