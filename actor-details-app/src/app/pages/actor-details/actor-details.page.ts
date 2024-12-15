@@ -1,62 +1,55 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonBackButton, IonButtons, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonCardSubtitle, IonAvatar, IonButton, IonSpinner, IonSkeletonText, IonIcon, IonListHeader, IonRange, IonTextarea, IonInput } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonBackButton, IonButton, IonIcon } from '@ionic/angular/standalone';
 import { ActorService } from '../../services/actor.service';
 import { Actor } from '../../models/actor.interface';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { AiRecommendationService } from '../../services/ai-recommendation.service';
-import { GeminiService } from '../../services/gemini.service';
+import { ActivatedRoute } from '@angular/router';
 import { ErrorHandlerService } from '../../services/error-handler.service';
-import { catchError, finalize } from 'rxjs/operators';
-import { CameraService } from '../../services/camera.service';
 import { RatingsService, Rating } from '../../services/ratings.service';
+import { catchError, finalize } from 'rxjs/operators';
 import { Timestamp } from 'firebase/firestore';
 import { addIcons } from 'ionicons';
-import { shareOutline, starOutline, star, cameraOutline, camera, logoTwitter, logoInstagram, logoFacebook } from 'ionicons/icons';
+import { shareOutline, starOutline, star, camera, cameraOutline } from 'ionicons/icons';
 
+// Import Components
+import { ActorInfoComponent } from '../../components/actor-info/actor-info.component';
+import { ActorAiInsightsComponent } from '../../components/actor-ai-insights/actor-ai-insights.component';
+import { ActorMoviesComponent } from '../../components/actor-movies/actor-movies.component';
+import { ActorAwardsComponent } from '../../components/actor-awards/actor-awards.component';
+import { ActorSocialComponent } from '../../components/actor-social/actor-social.component';
+import { ActorReviewsComponent } from '../../components/actor-reviews/actor-reviews.component';
 
 @Component({
   selector: 'app-actor-details',
   templateUrl: './actor-details.page.html',
   styleUrls: ['./actor-details.page.scss'],
   standalone: true,
-  imports: [CommonModule,
+  imports: [
+    CommonModule,
     FormsModule,
-    IonHeader,
-    IonToolbar,
-    IonTitle,
     IonContent,
-    IonList,
-    IonItem,
-    IonLabel,
-    IonBackButton,
+    IonHeader,
+    IonTitle,
+    IonToolbar,
     IonButtons,
-    IonCard,
-    IonCardContent,
-    IonCardHeader,
-    IonCardTitle,
-    IonCardSubtitle,
-    IonAvatar,
+    IonBackButton,
     IonButton,
-    IonSpinner,
-    IonSkeletonText,
     IonIcon,
-    IonListHeader,
-    RouterLink,
-    IonRange,
-    IonTextarea,
-    IonInput
+    ActorInfoComponent,
+    ActorAiInsightsComponent,
+    ActorMoviesComponent,
+    ActorAwardsComponent,
+    ActorSocialComponent,
+    ActorReviewsComponent,
   ]
 })
 export class ActorDetailsPage implements OnInit {
   actor?: Actor;
-  similarActors: Actor[] = [];
-  aiInsights: string = '';
   isLoading = true;
-  isLoadingInsights = false;
   error?: string;
-  selfieImage?: string;
+  ratings: Rating[] = [];
+  averageRating: number = 0;
   newRating: Rating = {
     actorId: '',
     rating: 3,
@@ -64,31 +57,15 @@ export class ActorDetailsPage implements OnInit {
     userName: '',
     date: new Date()
   };
-  ratings: Rating[] = [];
-  averageRating: number = 0;
-
 
   constructor(
     private route: ActivatedRoute,
     private actorService: ActorService,
-    private aiRecommendationService: AiRecommendationService,
-    private geminiService: GeminiService,
     private errorHandler: ErrorHandlerService,
-    private cameraService: CameraService,
     private ratingsService: RatingsService
   ) {
-    addIcons({ 
-      shareOutline, 
-      starOutline, 
-      star, 
-      cameraOutline, 
-      camera, 
-      logoTwitter, 
-      logoInstagram, 
-      logoFacebook 
-    });
+    addIcons({ shareOutline, starOutline, star });
   }
-
 
   ngOnInit() {
     this.loadActor();
@@ -119,20 +96,6 @@ export class ActorDetailsPage implements OnInit {
     });
   }
 
-  async loadAiInsights() {
-    if (!this.actor) return;
-
-    this.isLoadingInsights = true;
-    try {
-      this.aiInsights = await this.geminiService.getActorInsights(this.actor.name);
-      await this.errorHandler.showSuccess('AI insights generated successfully');
-    } catch (error) {
-      this.errorHandler.handleError(error, 'Failed to generate AI insights');
-    } finally {
-      this.isLoadingInsights = false;
-    }
-  }
-
   async shareActor() {
     if (!this.actor) return;
   
@@ -144,21 +107,6 @@ export class ActorDetailsPage implements OnInit {
       });
     } catch (error) {
       this.errorHandler.handleError(error, 'Failed to share actor');
-    }
-  }
-
-  retry() {
-    this.error = undefined;
-    this.loadActor();
-  }
-
-  async takePicture() {
-    try {
-      const image = await this.cameraService.takePicture();
-      this.selfieImage = image;
-      this.errorHandler.showSuccess('Photo taken successfully!');
-    } catch (error) {
-      this.errorHandler.handleError(error, 'Failed to take photo');
     }
   }
 
@@ -206,5 +154,4 @@ export class ActorDetailsPage implements OnInit {
       this.errorHandler.handleError(error, 'Error submitting rating');
     }
   }
-
 }

@@ -1,0 +1,26 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>Filmography</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    <ion-list>
+      @if (movies.length) {
+        @for (movie of movies; track movie.id) {
+          <ion-item>
+            <ion-label>
+              <h2>{{movie?.title}} ({{movie?.year}})</h2>
+              <p>Role: {{movie?.role}}</p>
+              <p>Genre: {{movie?.genre}}</p>
+            </ion-label>
+          </ion-item>
+        }
+      } @else {
+        <ion-item>
+          <ion-label color="medium">
+            <p>No movies available</p>
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  </ion-card-content>
+</ion-card>

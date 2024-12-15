@@ -1,0 +1,16 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>AI Insights</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    @if (isLoadingInsights) {
+      <ion-spinner></ion-spinner>
+    } @else if (aiInsights) {
+      <div [innerHTML]="aiInsights"></div>
+    } @else {
+      <ion-button (click)="loadAiInsights()">
+        Generate AI Insights
+      </ion-button>
+    }
+  </ion-card-content>
+</ion-card>

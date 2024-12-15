@@ -1,0 +1,25 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>Awards</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    <ion-list>
+      @if (awards.length) {
+        @for (award of awards; track award.name) {
+          <ion-item>
+            <ion-label>
+              <h2>{{award?.name}}</h2>
+              <p>{{award?.category}} ({{award?.year}})</p>
+            </ion-label>
+          </ion-item>
+        }
+      } @else {
+        <ion-item>
+          <ion-label color="medium">
+            <p>No awards available</p>
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  </ion-card-content>
+</ion-card>

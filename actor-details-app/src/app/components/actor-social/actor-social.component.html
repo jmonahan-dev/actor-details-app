@@ -1,0 +1,48 @@
+@if (socialMedia) {
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Social Media</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        @if (socialMedia.twitter) {
+          <ion-item button href="https://twitter.com/{{(socialMedia.twitter || '').replace('@', '')}}" target="_blank">
+            <ion-icon name="logo-twitter" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <h2>X</h2>
+              <p>{{socialMedia.twitter}}</p>
+            </ion-label>
+          </ion-item>
+        }
+
+        @if (socialMedia.instagram) {
+          <ion-item button href="https://instagram.com/{{(socialMedia.instagram || '').replace('@', '')}}" target="_blank">
+            <ion-icon name="logo-instagram" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <h2>Instagram</h2>
+              <p>{{socialMedia.instagram}}</p>
+            </ion-label>
+          </ion-item>
+        }
+
+        @if (socialMedia.facebook) {
+          <ion-item button href="https://facebook.com/{{(socialMedia.facebook || '').replace('@', '')}}" target="_blank">
+            <ion-icon name="logo-facebook" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <h2>Facebook</h2>
+              <p>{{socialMedia.facebook}}</p>
+            </ion-label>
+          </ion-item>
+        }
+
+        @if (!socialMedia.twitter && !socialMedia.instagram && !socialMedia.facebook) {
+          <ion-item>
+            <ion-label color="medium">
+              <p>No social media accounts available</p>
+            </ion-label>
+          </ion-item>
+        }
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+}
