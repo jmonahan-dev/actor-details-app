@@ -19,7 +19,7 @@ import { ActorMoviesComponent } from '../../components/actor-movies/actor-movies
 import { ActorAwardsComponent } from '../../components/actor-awards/actor-awards.component';
 import { ActorSocialComponent } from '../../components/actor-social/actor-social.component';
 import { ActorReviewsComponent } from '../../components/actor-reviews/actor-reviews.component';
-
+import { ActorPhotoComparisonComponent } from 'src/app/components/actor-photo-comparison/actor-photo-comparison.component';
 @Component({
   selector: 'app-actor-details',
   templateUrl: './actor-details.page.html',
@@ -42,6 +42,7 @@ import { ActorReviewsComponent } from '../../components/actor-reviews/actor-revi
     ActorAwardsComponent,
     ActorSocialComponent,
     ActorReviewsComponent,
+    ActorPhotoComparisonComponent
   ]
 })
 export class ActorDetailsPage implements OnInit {
@@ -64,7 +65,7 @@ export class ActorDetailsPage implements OnInit {
     private errorHandler: ErrorHandlerService,
     private ratingsService: RatingsService
   ) {
-    addIcons({ shareOutline, starOutline, star });
+    addIcons({ shareOutline, starOutline, star, camera, cameraOutline });
   }
 
   ngOnInit() {
