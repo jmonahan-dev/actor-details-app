@@ -8,6 +8,8 @@ import { BehaviorSubject } from 'rxjs';
 })
 export class ThemeService {
   private darkMode = new BehaviorSubject<boolean>(false);
+  isDarkMode = this.darkMode.asObservable();
+
   
 
   constructor() {
