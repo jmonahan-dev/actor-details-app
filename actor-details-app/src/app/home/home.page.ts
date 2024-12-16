@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonAvatar, IonSearchbar,
    IonSelect, IonSelectOption, IonSpinner, 
-         IonChip, IonIcon, IonButton
+         IonChip, IonIcon, IonButton, IonButtons,  // Added IonButtons
   } from '@ionic/angular/standalone';
 import { ActorService } from '../services/actor.service';
 import { Actor } from '../models/actor.interface';
@@ -10,8 +10,10 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FirebaseService } from '../services/firebase.service';
 import { IonRefresher, IonRefresherContent } from '@ionic/angular/standalone';
-import { chevronDownCircleOutline, starOutline, star } from 'ionicons/icons';
+import { chevronDownCircleOutline, starOutline, star, sunny, moon } from 'ionicons/icons';
 import { addIcons } from 'ionicons';
+import { ThemeService } from '../services/theme.service'; // Add this
+
 
 @Component({
   selector: 'app-home',
@@ -27,6 +29,7 @@ import { addIcons } from 'ionicons';
      IonChip,
      IonIcon,
      IonButton,
+     IonButtons,  // Added IonButtons
      IonRefresher,
      IonRefresherContent
   ]
@@ -46,13 +49,18 @@ export class HomePage {
   genres: string[] = [];
   awardTypes: string[] = [];
 
+  isDarkMode = true;
+
   constructor(private actorService: ActorService,
-    private firebaseService: FirebaseService
+    private firebaseService: FirebaseService,
+    private themeService: ThemeService
   ) {
     addIcons({
       'chevron-down-circle-outline': chevronDownCircleOutline,
       'star-outline': starOutline,
-      'star': star
+      'star': star,
+      'sunny': sunny,
+      'moon': moon
     });
   }
 
@@ -163,5 +171,11 @@ export class HomePage {
     }, 1500);
   }
 
+  toggleTheme() {
+    this.isDarkMode = !this.isDarkMode;
+    document.body.classList.toggle('dark', this.isDarkMode);
+    
+    console.log('Theme toggled:', this.isDarkMode);
+  }
 
 }

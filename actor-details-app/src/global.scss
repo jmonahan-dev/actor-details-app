@@ -35,3 +35,59 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/* Light mode (default) */
+:root {
+    --ion-color-primary: #3880ff;
+    --ion-color-primary-rgb: 56, 128, 255;
+    --ion-color-primary-contrast: #ffffff;
+  
+    /* Background and text colors */
+    --ion-background-color: #ffffff;
+    --ion-text-color: #000000;
+  
+    /* Toolbar, item, and card backgrounds */
+    --ion-toolbar-background: #f8f9fa;
+    --ion-item-background: #ffffff;
+    --ion-card-background: #ffffff;
+  
+    ion-card {
+      background: var(--ion-card-background);
+    }
+  
+    ion-item {
+      --background: var(--ion-item-background);
+    }
+  }
+  
+  /* Dark mode */
+  .dark {
+    --ion-color-primary: #428cff;
+    --ion-color-primary-rgb: 66, 140, 255;
+    --ion-color-primary-contrast: #ffffff;
+  
+    /* Background and text colors */
+    --ion-background-color: #121212;
+    --ion-background-color-rgb: 18, 18, 18;
+    --ion-text-color: #ffffff;
+  
+    /* Toolbar, item, and card backgrounds */
+    --ion-toolbar-background: #1f1f1f;
+    --ion-item-background: #1f1f1f;
+    --ion-card-background: #1f1f1f;
+  
+    ion-searchbar {
+      --background: #2f2f2f;
+      --color: #ffffff;
+    }
+  
+    ion-item {
+      --background: var(--ion-item-background);
+      --color: var(--ion-text-color);
+    }
+  
+    ion-card {
+      background: var(--ion-card-background);
+    }
+  }
+  
