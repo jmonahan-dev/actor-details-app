@@ -43,8 +43,8 @@ import { Actor } from '../../models/actor.interface';
     IonItem,
     IonLabel,
     IonList,
-    IonButtons,     // Added
-    IonBackButton   // Added
+    IonButtons,     
+    IonBackButton  
   ]
 })
 export class ActorInfoComponent  implements OnInit {
