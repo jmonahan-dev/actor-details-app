@@ -1,4 +1,4 @@
-import { Component, OnInit, Input  } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { 
   IonCard, 
@@ -6,7 +6,18 @@ import {
   IonCardTitle, 
   IonCardSubtitle, 
   IonCardContent,
-  IonSkeletonText 
+  IonSkeletonText,
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonContent,
+  IonButton,
+  IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonButtons,     // Added
+  IonBackButton   // Added
 } from '@ionic/angular/standalone';
 import { Actor } from '../../models/actor.interface';
 
@@ -22,7 +33,18 @@ import { Actor } from '../../models/actor.interface';
     IonCardTitle,
     IonCardSubtitle,
     IonCardContent,
-    IonSkeletonText
+    IonSkeletonText,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonButton,
+    IonIcon,
+    IonItem,
+    IonLabel,
+    IonList,
+    IonButtons,     // Added
+    IonBackButton   // Added
   ]
 })
 export class ActorInfoComponent  implements OnInit {
