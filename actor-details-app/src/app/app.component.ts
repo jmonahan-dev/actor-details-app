@@ -4,6 +4,7 @@ import { moon, sunny } from 'ionicons/icons';
 import { addIcons } from 'ionicons';
 import { ThemeService } from './services/theme.service';
 
+
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
