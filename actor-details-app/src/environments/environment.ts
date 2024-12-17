@@ -14,7 +14,6 @@ export const environment = {
   measurementId: "G-B9V2P2KQK1"
   },
   apiKey: 'AIzaSyDYbCPNAHnnXiydGnecdvKIexYzb8ZsYYU',
-  tmdbApiKey: '6d74063167c0542efea172540371043c'
 };
 
 /*

@@ -1,0 +1,17 @@
+// pages/actor-search/actor-search.page.scss
+.loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+  }
+  
+  ion-searchbar {
+    padding: 16px;
+  }
+  
+  ion-avatar {
+    img {
+      object-fit: cover;
+    }
+  }

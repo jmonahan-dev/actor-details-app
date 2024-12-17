@@ -1,13 +1,44 @@
-<ion-header [translucent]="true">
+<!-- pages/actor-search/actor-search.page.html -->
+<ion-header>
   <ion-toolbar>
-    <ion-title>actor-search</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Search Actors</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">actor-search</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <ion-searchbar
+    (ionInput)="handleSearch($event)"
+    placeholder="Search for actors..."
+    [debounce]="300">
+  </ion-searchbar>
+
+  @if (isLoading) {
+    <div class="loading-container">
+      <ion-spinner></ion-spinner>
+    </div>
+  }
+
+  <ion-list>
+    @if (searchResults.length === 0) {
+      <ion-item>
+        <ion-label>No actors found</ion-label>
+      </ion-item>
+    }
+
+    @for (actor of searchResults; track actor.id) {
+      <ion-item [routerLink]="['/tmdb-actor', actor.id]">
+        <ion-avatar slot="start">
+          <img [src]="actor.profile_path ? 'https://image.tmdb.org/t/p/w92' + actor.profile_path : 'assets/placeholder.png'" 
+               [alt]="actor.name">
+        </ion-avatar>
+        <ion-label>
+          <h2>{{actor.name}}</h2>
+          <p>Known for: {{actor.known_for_department}}</p>
+        </ion-label>
+      </ion-item>
+    }
+  </ion-list>
 </ion-content>
