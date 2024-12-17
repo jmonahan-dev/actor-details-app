@@ -74,6 +74,11 @@
     }
   </ion-list>
 
+  <ion-button expand="block" class="search-more-button" routerLink="/actor-search">
+    <ion-icon name="search" slot="start"></ion-icon>
+    Search More Actors
+  </ion-button>
+
   @if (selectedGenre || selectedAwardType) {
     <ion-button expand="block" (click)="clearFilters()">
       Clear Filters

@@ -21,5 +21,13 @@ export const routes: Routes = [
   {
     path: 'actor/:id',
     loadComponent: () => import('./pages/actor-details/actor-details.page').then(m => m.ActorDetailsPage)
+  },
+  {
+    path: 'actor-search',
+    loadComponent: () => import('./pages/actor-search/actor-search.page').then(m => m.ActorSearchPage)
+  },
+  {
+    path: 'actor-search',
+    loadComponent: () => import('./pages/actor-search/actor-search.page').then( m => m.ActorSearchPage)
   }
 ];
