@@ -27,6 +27,13 @@
       }
     }
   ],
+  "navigationUrls": [
+    "/**"
+  ],
+  "appData": {
+    "version": "1.0.0",
+    "changelog": "Initial version"
+  },
   "dataGroups": [
     {
       "name": "tmdb-api",
