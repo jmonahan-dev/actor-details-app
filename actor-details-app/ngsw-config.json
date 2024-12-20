@@ -29,6 +29,18 @@
   ],
   "dataGroups": [
     {
+      "name": "tmdb-api",
+      "urls": [
+        "https://api.themoviedb.org/3/**"
+      ],
+      "cacheConfig": {
+        "strategy": "performance",
+        "maxSize": 100,
+        "maxAge": "1d",
+        "timeout": "5s"
+      }
+    },
+    {
       "name": "actor-api",
       "urls": [
         "/api/actors/**"
