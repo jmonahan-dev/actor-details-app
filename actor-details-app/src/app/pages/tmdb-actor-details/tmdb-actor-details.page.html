@@ -1,13 +1,66 @@
-<ion-header [translucent]="true">
+<!-- tmdb-actor-details.page.html -->
+<ion-header>
   <ion-toolbar>
-    <ion-title>tmdb-actor-details</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/actor-search" text="Back"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{actorDetails?.name || 'Actor Details'}}</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">tmdb-actor-details</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  @if (isLoading) {
+    <div class="loading-container">
+      <ion-spinner></ion-spinner>
+    </div>
+  } @else if (error) {
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title color="danger">Error Loading Actor</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{error}}</p>
+      </ion-card-content>
+    </ion-card>
+  } @else if (actorDetails) {
+    <ion-card>
+      <div class="image-container">
+        @if (actorDetails.profile_path) {
+          <img [src]="'https://image.tmdb.org/t/p/w500' + actorDetails.profile_path" 
+               [alt]="actorDetails.name"
+               class="actor-image">
+        }
+      </div>
+      <ion-card-header>
+        <ion-card-title>{{actorDetails.name}}</ion-card-title>
+        @if (actorDetails.birthday) {
+          <ion-card-subtitle>Born: {{actorDetails.birthday | date}}</ion-card-subtitle>
+        }
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{actorDetails.biography}}</p>
+      </ion-card-content>
+    </ion-card>
+
+    @if (actorDetails.combined_credits?.cast?.length) {
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Known For</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-list>
+            @for (movie of actorDetails.combined_credits.cast.slice(0, 10); track movie.id) {
+              <ion-item>
+                <ion-label>
+                  <h2>{{movie.title || movie.name}}</h2>
+                  <p>{{movie.character}}</p>
+                  <p>{{movie.release_date || movie.first_air_date | date:'yyyy'}}</p>
+                </ion-label>
+              </ion-item>
+            }
+          </ion-list>
+        </ion-card-content>
+      </ion-card>
+    }
+  }
 </ion-content>

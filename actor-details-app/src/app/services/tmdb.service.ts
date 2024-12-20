@@ -85,6 +85,18 @@ export class TmdbService {
     await this.firebaseService.addActor(actor);
   }
 
+  async getActorDetails(id: string) {
+    try {
+      const response = await this.http
+        .get(`${this.baseUrl}/person/${id}?api_key=${this.apiKey}`)
+        .toPromise();
+      return response;
+    } catch (error) {
+      console.error('Error fetching actor details:', error);
+      throw error;
+    }
+  }
+
   private extractGenres(credits: { cast: TMDBCredit[] }): string[] {
     const genres = new Set<string>();
     credits.cast?.forEach((credit: TMDBCredit) => {
