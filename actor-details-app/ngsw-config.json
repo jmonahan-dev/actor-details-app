@@ -1,6 +1,12 @@
 {
   "$schema": "./node_modules/@angular/service-worker/config/schema.json",
   "index": "/index.html",
+  "navigationUrls": [
+    "/**",
+    "!/**/*.*",
+    "!/**/*__*",
+    "!/**/*__*/**"
+  ],
   "assetGroups": [
     {
       "name": "app",
@@ -10,6 +16,7 @@
           "/favicon.ico",
           "/index.csr.html",
           "/index.html",
+          "/offline.html",
           "/manifest.webmanifest",
           "/*.css",
           "/*.js"
@@ -26,9 +33,6 @@
         ]
       }
     }
-  ],
-  "navigationUrls": [
-    "/**"
   ],
   "appData": {
     "version": "1.0.0",

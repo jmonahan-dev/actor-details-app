@@ -24,6 +24,7 @@
     "@angular/pwa": "^18.2.12",
     "@angular/router": "^18.2.12",
     "@angular/service-worker": "^18.2.12",
+    "@capacitor/android": "^6.2.0",
     "@capacitor/app": "6.0.2",
     "@capacitor/camera": "^6.1.1",
     "@capacitor/core": "^6.2.0",
