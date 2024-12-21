@@ -8,8 +8,19 @@
 
 ## Application Function
 
-Mobile application for exploring actor details and filmography using Ionic Angular.
-Discuss, in detail, what the application does. Add a screenshot image of the application in use. 
+The Actor Details App is a mobile application designed for exploring actor details and their filmography using Ionic and Angular. The app allows users to:
+
+Search for actors by name or movies they have appeared in.
+
+View actor details, including their biography, movies, and awards.
+
+See AI-generated insights and actor rankings.
+
+Leave and view reviews for actors.
+
+Compare actor images through a photo comparison feature.
+
+ Add a screenshot image of the application in use. 
 
 ## Running the Application
 
