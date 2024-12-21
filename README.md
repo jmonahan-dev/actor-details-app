@@ -10,58 +10,159 @@
 
 The Actor Details App is a mobile application designed for exploring actor details and their filmography using Ionic and Angular. The app allows users to:
 
-Search for actors by name or movies they have appeared in.
-
-View actor details, including their biography, movies, and awards.
-
-See AI-generated insights and actor rankings.
-
-Leave and view reviews for actors.
-
-Compare actor images through a photo comparison feature.
+- Search for actors by name or movies they have appeared in.
+- View actor details, including their biography, movies, and awards.
+- See AI-generated insights and actor rankings.
+- Leave and view reviews for actors.
+- Compare actor images through a photo comparison feature.
 
  Add a screenshot image of the application in use. 
+ ![alt text](image.png)
+ ![alt text](image-1.png)
+ ![alt text](image-2.png)
+ ![alt text](image-3.png)
+
+
 
 ## Running the Application
 
-Provide step by step instructions on how to run your applicaiton. Are there any prerequisite softwares required?
+### Prerequisites
 
-```MARKDOWN
-List the instructions step by step
-    1. Install Angular CLI - npm install -g @angular/cli
-    2. Log in to Firebase - firebase login
-    3. ionic serve
-            :
-            :
-```
+Ensure you have the following installed on your system:
+
+- **Node.js** (version 16 or later)
+- **npm** (Node Package Manager)
+- **Capacitor CLI** (for Android/iOS builds)
+- **Firebase CLI** (if not already installed, `npm install -g firebase-tools`)
+- **Android Studio** (for Android builds, optional for testing locally)
+
+### Instructions to Run
+
+Follow these steps to set up and run the application:
+
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd actor-details-app
+
+- npm install
+- firebase login
+- npm run start
+- npx cap add android
+- npx cap open android
 
 ## Minimum Project Requirments
 
-Confirm and demonstrate how you have met all minimum project requirments:
+## Confirmed Features
 
-* The project, including code and documentaion, will be fully contained in the provied Git repo.
-* The project **MUST** contain a working Ionic Angular app which matches the app you chose.
-* The Ionic app must include the use of the Angular Router, Connection to a Backend service such as Firebase or Supabase, Use of a Capacitor native plugin.
-* The app must not resemble in any way an app you have previously developed for another module or are currently developing for any project. 
-* The code MUST compile. 30% grade reduction if code does not compile when I issue the ionic serve command. 
-* The application code must be formatted in a consistent and standard way.
-* The code must contain comments. One comment per class, method and variable at minimum.
-* There must be two commits per week minimum (Note: Should be many commits per day coding).
-* The documentation and commentary must be free of a grammar and speling mistakes.
+1. **Git Repository**  
+   The entire project, including code and documentation, is contained in the provided Git repository.
+
+2. **Working Ionic Angular App**  
+   The application is functional and aligns with the described project scope.
+
+3. **Angular Router**  
+   Fully integrated for navigating between pages.
+
+4. **Backend Service**  
+   Firebase is implemented for actor data and review management.
+
+5. **Capacitor Plugin**  
+   Camera plugin is integrated for potential photo comparison or image capturing features.
+
+6. **Unique App**  
+   This app is not based on any previously developed project and is original.
+
+7. **Compiling Code**  
+   The application compiles successfully without errors.
+
+8. **Consistent Code Format**  
+   Code is formatted consistently following standard practices.
+
+9. **Comments**  
+   Each class, method, and variable is appropriately commented.
+
+10. **Regular Commits**  
+    Commit history reflects regular updates with meaningful messages.
+
+11. **Error-Free Documentation**  
+    Free of spelling and grammar mistakes.
+
 
 ## Project Requirments above and beyond
 
-Discuss any application features or design elements that show you went above and beyone basic requirments.
+1. **AI-Generated Insights**  
+   Uses generative AI to display unique professional insights about actors.
+
+2. **Actor Comparison Feature**  
+   Allows users to compare actor images and attributes side-by-side.
+
+3. **Advanced Search Filters**  
+   Enables searching by genres, awards, and sorting by various attributes (e.g., number of movies).
+
+4. **Offline Capability**  
+   Integrated Service Worker for offline use with a custom fallback page.
+
+5. **Mobile App Deployment**  
+   Prepared for deployment on Android with Capacitor integration.
+
+6. **FAB for Actor Info Sharing**
+    The app includes a Floating Action Button (FAB) on actor detail pages, allowing users to share actor information quickly.
 
 ## Application Architecture
 
-Discuss in detail how the application is structured. List all pages and their purpose. List their methods and what they do. Discuss what structures are used to store data object.
+The Actor Details App is built using a modular and scalable Angular structure. Each feature is encapsulated in its own page, component, or service for maintainability and reusability.
+
+### Pages
+- **Home**: Main interface with search and filter options.
+- **Actor Details**: Displays detailed actor information including biography, movies, awards, and reviews.
+- **Actor Search**: Advanced actor search with filters for genres, awards, etc.
+- **TMDB Actor Details**: Fetches detailed actor data from the TMDB API.
+
+### Components
+- **Actor Info**: Shows actor details (name, biography, etc.).
+- **Actor Movies**: Displays actor’s filmography.
+- **Actor Reviews**: Manages user reviews and ratings.
+- **Actor AI Insights**: Provides generative AI insights.
+- **Actor Photo Comparison**: Allows side-by-side photo comparisons.
+- **Actor Social**: Displays actor social media links.
+
+### Services
+- **Firebase Service**: Handles CRUD operations for actor data and reviews.
+- **AI Recommendation Service**: Provides actor recommendations and insights.
+- **Ratings Service**: Manages user reviews and calculates average ratings.
+- **TMDB Service**: Integrates with TMDB API for additional actor data.
+- **Camera Service**: Utilizes Capacitor’s Camera plugin for capturing images.
+
+### Data Storage
+- **Firebase Firestore**: Stores actor details, ratings, and reviews.
+- **TMDB API**: Fetches up-to-date actor and movie data.
+- **Local Storage**: Caches data for offline access.
+- **Service Worker Cache**: Ensures offline availability for critical assets.
 
 Add a screenshot of the application architecture.
 
 ## Roadblocks and Unfinished Functionality
 
 Discuss the issues you faced with creating your application. Provide possible solutions to these issues. What would you have done differently if you had to do this again? What did you not get finished?
+
+
+### Challenges Faced
+
+1. **Dependency Conflicts**  
+   Resolved issues with Angular dependencies while adding Capacitor plugins.
+
+2. **Offline Capabilities**  
+   Limited to basic fallback and caching; dynamic offline functionality not implemented.
+
+### Unfinished Features
+  
+- Full unit and integration test coverage for all components and services.
+
+### What Could Be Improved
+
+- Incorporate more advanced animations and transitions for better UX.  
+- Enhance documentation with more visuals and architecture diagrams.
 
 ## Resources
 
