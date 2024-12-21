@@ -4,9 +4,12 @@
   </ion-card-header>
   <ion-card-content>
     <ion-list>
+       <!-- If the 'awards' array has items -->
       @if (awards.length) {
+         <!-- Loop through each 'award' in the 'awards' array -->
         @for (award of awards; track award.name) {
           <ion-item>
+            <!-- Display the award details -->
             <ion-label>
               <h2>{{award?.name}}</h2>
               <p>{{award?.category}} ({{award?.year}})</p>
