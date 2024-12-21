@@ -1,6 +1,11 @@
 <ion-app>
   <ion-header>
     <ion-toolbar>
+      @if (showBackButton) {
+        <ion-buttons slot="start">
+          <ion-back-button defaultHref="/home"></ion-back-button>
+        </ion-buttons>
+      }
       <ion-buttons slot="end">
         <ion-button (click)="toggleTheme()">
           <ion-icon [name]="isDarkMode ? 'sunny' : 'moon'"></ion-icon>
