@@ -1,3 +1,4 @@
+// Service that handles all Firebase database operations for actors
 import { Injectable } from '@angular/core';
 import { initializeApp } from 'firebase/app';
 import { getFirestore, collection, addDoc, getDocs, getDoc, doc, updateDoc, deleteDoc, query, where } from 'firebase/firestore';
@@ -8,41 +9,48 @@ import { Actor } from '../models/actor.interface';
   providedIn: 'root'
 })
 export class FirebaseService {
+  // Initialize Firebase app and get database instance
   private app = initializeApp(environment.firebaseConfig);
   private _db = getFirestore(this.app);
 
+  // Getter for database instance
   public get db() {
     return this._db;
   }
 
   constructor() { }
 
+  // Add a new actor to the Firebase collection
   async addActor(actor: Actor): Promise<string> {
     const docRef = await addDoc(collection(this.db, 'actors'), actor);
     return docRef.id;
   }
 
+  // Retrieve all actors from the database
   async getActors(): Promise<Actor[]> {
     const querySnapshot = await getDocs(collection(this.db, 'actors'));
     return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Actor));
   }
 
+  // Get a specific actor by their ID
   async getActorById(id: string): Promise<Actor | null> {
     const docRef = doc(this.db, 'actors', id);
     const docSnap = await getDoc(docRef);
     return docSnap.exists() ? { id: docSnap.id, ...docSnap.data() } as Actor : null;
-
   }
 
+  // Update an existing actor's information
   async updateActor(id: string, actor: Partial<Actor>): Promise<void> {
     const docRef = doc(this.db, 'actors', id);
     await updateDoc(docRef, actor);
   }
 
+  // Remove an actor from the database
   async deleteActor(id: string): Promise<void> {
     await deleteDoc(doc(this.db, 'actors', id));
   }
 
+  // Search for actors by name
   async searchActors(searchTerm: string): Promise<Actor[]> {
     const q = query(
       collection(this.db, 'actors'),
@@ -51,10 +59,9 @@ export class FirebaseService {
     );
     const querySnapshot = await getDocs(q);
     return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Actor));
-
   }
 
-  // New initialization method
+  // Initialize database with sample actor data
   async addInitialActors() {
     const actorsCollection = collection(this.db, 'actors');
 
@@ -297,7 +304,5 @@ export class FirebaseService {
     } else {
       console.log('Database already contains actors');
     }
-  
   }
-
 }

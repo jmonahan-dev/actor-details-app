@@ -1,3 +1,4 @@
+// Component that displays detailed information about a specific actor
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
@@ -50,11 +51,14 @@ import { ActorPhotoComparisonComponent } from 'src/app/components/actor-photo-co
   ]
 })
 export class ActorDetailsPage implements OnInit {
+  // Properties to hold actor data and UI state
   actor?: Actor;
   isLoading = true;
   error?: string;
   ratings: Rating[] = [];
   averageRating: number = 0;
+  
+  // Template for new ratings
   newRating: Rating = {
     actorId: '',
     rating: 3,
@@ -69,14 +73,17 @@ export class ActorDetailsPage implements OnInit {
     private errorHandler: ErrorHandlerService,
     private ratingsService: RatingsService
   ) {
+    // Register icons needed for this page
     addIcons({ shareOutline, starOutline, star, camera, cameraOutline });
   }
 
   ngOnInit() {
+    // Load initial data when component starts
     this.loadActor();
     this.loadRatings();
   }
 
+  // Fetch actor details from service
   private loadActor() {
     const id = this.route.snapshot.paramMap.get('id');
     if (!id) {
@@ -101,6 +108,7 @@ export class ActorDetailsPage implements OnInit {
     });
   }
 
+  // Load actor ratings from service
   private async loadRatings() {
     if (!this.actor?.id) return;
     
@@ -121,6 +129,7 @@ export class ActorDetailsPage implements OnInit {
     return (date as any).toDate?.() || date;
   }
 
+  // Handle rating form submission
   async submitRating(form: NgForm): Promise<void> {
     if (!form.valid || !this.actor?.id) return;
 
@@ -146,6 +155,7 @@ export class ActorDetailsPage implements OnInit {
     }
   }
 
+  // Share actor details using device's native share functionality
   async shareActor() {
     if (!this.actor) return;
 
