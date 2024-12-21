@@ -3,10 +3,13 @@
     <ion-card-title>AI Insights</ion-card-title>
   </ion-card-header>
   <ion-card-content>
+    <!-- If 'isLoadingInsights' is true, show a spinner to indicate loading -->
     @if (isLoadingInsights) {
       <ion-spinner></ion-spinner>
+      <!-- If 'aiInsights' contains data, render it dynamically as HTML -->
     } @else if (aiInsights) {
       <div [innerHTML]="aiInsights"></div>
+      <!-- If neither condition is true, show a button to generate AI insights -->
     } @else {
       <ion-button (click)="loadAiInsights()">
         Generate AI Insights
