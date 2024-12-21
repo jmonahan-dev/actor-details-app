@@ -73,7 +73,7 @@ export class FirebaseService {
           { name: 'Academy Award', year: 1994, category: 'Best Actor' }
         ],
         socialMedia: {
-          twitter: 'https://x.com/tomhanks?lang=en',
+          twitter: 'https://x.com/tomhanks',
           instagram: 'https://www.instagram.com/tomhanks/?hl=en'
         }
       },
