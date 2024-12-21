@@ -108,6 +108,13 @@ Follow these steps to set up and run the application:
 
 6. **FAB for Actor Info Sharing**
     The app includes a Floating Action Button (FAB) on actor detail pages, allowing users to share actor information quickly.
+   
+8. **Cypress End-to-End Testing**
+    The app includes Cypress-based E2E tests to verify functionality. Key tests:
+     - Verifying home page load.
+     - Testing dark mode toggle.
+     - Searching for actors.
+     - Navigating to the TMDB search page.
 
 ## Application Architecture
 
