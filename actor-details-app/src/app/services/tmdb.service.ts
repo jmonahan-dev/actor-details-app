@@ -1,3 +1,4 @@
+// This service handles all interactions with The Movie Database (TMDB) API
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FirebaseService } from './firebase.service';
@@ -8,10 +9,11 @@ import { TMDBSearchResponse, TMDBPerson, TMDBPersonDetails, TMDBCredit, GenreMap
   providedIn: 'root'
 })
 export class TmdbService {
+  // TMDB API credentials and base URL
   private apiKey = '6d74063167c0542efea172540371043c';
   private baseUrl = 'https://api.themoviedb.org/3';
 
-  // Add genre mapping
+  // Map of genre IDs to their human-readable names
   private genreMap: GenreMap = {
     28: 'Action',
     12: 'Adventure',
@@ -39,6 +41,7 @@ export class TmdbService {
     private firebaseService: FirebaseService
   ) {}
 
+  // Search for actors using TMDB API
   async searchActors(query: string): Promise<TMDBPerson[]> {
     const url = `${this.baseUrl}/search/person`;
     const response = await firstValueFrom(
@@ -53,6 +56,7 @@ export class TmdbService {
     return response.results;
   }
 
+  // Import an actor's details from TMDB into our database
   async importActorToDatabase(actorId: number) {
     const url = `${this.baseUrl}/person/${actorId}`;
     const actorDetails = await firstValueFrom(
@@ -85,6 +89,7 @@ export class TmdbService {
     await this.firebaseService.addActor(actor);
   }
 
+  // Get detailed information about a specific actor
   async getActorDetails(id: string) {
     try {
       const response = await this.http
@@ -97,6 +102,7 @@ export class TmdbService {
     }
   }
 
+  // Helper method to extract unique genres from an actor's movie credits
   private extractGenres(credits: { cast: TMDBCredit[] }): string[] {
     const genres = new Set<string>();
     credits.cast?.forEach((credit: TMDBCredit) => {
@@ -112,6 +118,7 @@ export class TmdbService {
     return Array.from(genres);
   }
 
+  // Transform TMDB movie credits into our app's format
   private transformMovies(credits: { cast: TMDBCredit[] }) {
     return credits.cast?.map((movie: TMDBCredit) => ({
       id: movie.id.toString(),
@@ -124,6 +131,7 @@ export class TmdbService {
     })) || [];
   }
 
+  // Helper method to extract year from a date string
   private extractYear(dateString: string | undefined): number {
     if (!dateString) return 0;
     const date = new Date(dateString);
