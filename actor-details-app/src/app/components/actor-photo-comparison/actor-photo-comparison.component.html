@@ -6,19 +6,24 @@
     </ion-card-title>
   </ion-card-header>
   <ion-card-content>
+     <!-- Button to trigger the photo-taking functionality -->
     <ion-button (click)="takePicture()">
+      <!-- Icon to represent the camera -->
       <ion-icon name="camera" slot="start"></ion-icon>
       Take Photo
     </ion-button>
     
+    <!-- Conditional rendering: Display comparison section if `selfieImage` is available -->
     @if (selfieImage) {
       <div class="comparison-container">
+         <!-- Container for the user's photo -->
         <div class="image-container">
           <h3>Your Photo</h3>
           <img [src]="selfieImage" alt="Your photo">
         </div>
         <div class="image-container">
           <h3>{{actorName}}</h3>
+           <!-- Display the actor's photo dynamically using `actorImage` -->
           <img [src]="actorImage" alt="Actor photo">
         </div>
       </div>

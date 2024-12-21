@@ -31,8 +31,10 @@ export class ActorPhotoComparisonComponent {
 
   async takePicture() {
     try {
+       //Use the CameraService to capture an image
       const image = await this.cameraService.takePicture();
       this.selfieImage = image;
+       //Notify the user of success
       this.errorHandler.showSuccess('Photo taken successfully!');
     } catch (error) {
       this.errorHandler.handleError(error, 'Failed to take photo');

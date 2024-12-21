@@ -36,24 +36,26 @@ import { ThemeService } from '../services/theme.service'; // Add this
 })
 export class HomePage {
 
-  actors: Actor[] = [];
-  filteredActors: Actor[] = [];
-  isLoading: boolean = false;
+  // Component properties
+  actors: Actor[] = []; // Array of actors fetched from the service
+  filteredActors: Actor[] = []; // Array of actors filtered based on user inputs
+  isLoading: boolean = false; // Loading state for the UI
 
   // Filter options
-  selectedGenre: string = '';
-  selectedAwardType: string = '';
-  sortBy: string = 'name';
-  
+  selectedGenre: string = ''; // Selected genre filter
+  selectedAwardType: string = ''; // Selected award type filter
+  sortBy: string = 'name'; // Sorting option
+
   // Unique lists for filters
-  genres: string[] = [];
-  awardTypes: string[] = [];
+  genres: string[] = []; // List of unique genres
+  awardTypes: string[] = []; // List of unique award types
 
-  isDarkMode = true;
+  isDarkMode = true; // Boolean to track the theme (dark or light)
 
-  constructor(private actorService: ActorService,
-    private firebaseService: FirebaseService,
-    private themeService: ThemeService
+  constructor(
+    private actorService: ActorService, // Service to fetch actors
+    private firebaseService: FirebaseService, // Firebase service for database operations
+    private themeService: ThemeService // Service for theme toggling
   ) {
     addIcons({
       'chevron-down-circle-outline': chevronDownCircleOutline,
@@ -64,11 +66,13 @@ export class HomePage {
     });
   }
 
+  //Lifecycle hook that runs when the component initializes
   async ngOnInit() {
-    await this.initializeDatabase();
-    this.loadActors();
+    await this.initializeDatabase();//Initialize the Firebase database
+    this.loadActors();//Load the list of actors
   }
 
+  //Initialize Firebase database with initial actor data
   private async initializeDatabase() {
     try {
       await this.firebaseService.addInitialActors();
@@ -78,19 +82,21 @@ export class HomePage {
     }
   }
 
+   // Fetch the list of actors and initialize filter options
   private loadActors() {
     this.isLoading = true;
     this.actorService.getActors().subscribe(actors => {
       this.actors = actors;
-      this.filteredActors = actors; // Initialize filtered actors
-      this.updateFilterOptions();
+      this.filteredActors = actors; //Initialize filtered actors
+      this.updateFilterOptions();//Update filter options based on the fetched actors
       this.isLoading = false;
       //console.log('Loaded actors:', actors);
     });
   }
 
+   //Update filter options based on the available actors
   private updateFilterOptions() {
-    // Get unique genres using reduce instead of flatMap
+    //Get unique genres using reduce instead of flatMap
     const genreSet = new Set<string>();
     this.actors.forEach(actor => {
       actor.genres.forEach(genre => genreSet.add(genre));
@@ -104,17 +110,18 @@ export class HomePage {
     });
     this.awardTypes = Array.from(awardTypeSet);
   }
-
+   //Handle search input changes and apply filters
   handleSearch(event: any) {
     const query = event.target.value.toLowerCase();
     this.applyFilters(query);
   }
   
+  //Apply filters based on search query, genre, and award type
   applyFilters(searchQuery: string = '') {
     this.isLoading = true;
     let filtered = [...this.actors];
 
-    // Apply search query
+    //Apply search query
     if (searchQuery) {
       filtered = filtered.filter(actor => 
         actor.name.toLowerCase().includes(searchQuery) ||
@@ -154,6 +161,7 @@ export class HomePage {
     this.isLoading = false;
   }
 
+   //Clear all filters and reset the filtered list
   clearFilters() {
     this.selectedGenre = '';
     this.selectedAwardType = '';
