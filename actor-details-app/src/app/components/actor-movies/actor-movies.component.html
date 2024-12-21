@@ -4,9 +4,12 @@
   </ion-card-header>
   <ion-card-content>
     <ion-list>
+       <!-- If the movies array has items -->
       @if (movies.length) {
+         <!-- Loop through each movie in the movies array -->
         @for (movie of movies; track movie.id) {
           <ion-item>
+             <!-- Display the details of each movie -->
             <ion-label>
               <h2>{{movie?.title}} ({{movie?.year}})</h2>
               <p>Role: {{movie?.role}}</p>

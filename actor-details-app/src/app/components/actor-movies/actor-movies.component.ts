@@ -20,5 +20,6 @@ import { Movie } from '../../models/actor.interface';
   ]
 })
 export class ActorMoviesComponent {
+   //Input property to receive the list of movies from a parent component
   @Input() movies: Movie[] = [];
 }
