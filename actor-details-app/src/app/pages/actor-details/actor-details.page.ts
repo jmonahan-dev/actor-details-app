@@ -12,6 +12,7 @@ import { Timestamp } from 'firebase/firestore';
 import { addIcons } from 'ionicons';
 import { shareOutline, starOutline, star, camera, cameraOutline } from 'ionicons/icons';
 import { Share } from '@capacitor/share';
+import { IonFab, IonFabButton } from '@ionic/angular/standalone';
 
 // Import Components
 import { ActorInfoComponent } from '../../components/actor-info/actor-info.component';
@@ -43,7 +44,9 @@ import { ActorPhotoComparisonComponent } from 'src/app/components/actor-photo-co
     ActorAwardsComponent,
     ActorSocialComponent,
     ActorReviewsComponent,
-    ActorPhotoComparisonComponent
+    ActorPhotoComparisonComponent,
+    IonFab,
+    IonFabButton
   ]
 })
 export class ActorDetailsPage implements OnInit {
