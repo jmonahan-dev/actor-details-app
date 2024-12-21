@@ -11,6 +11,7 @@ import { catchError, finalize } from 'rxjs/operators';
 import { Timestamp } from 'firebase/firestore';
 import { addIcons } from 'ionicons';
 import { shareOutline, starOutline, star, camera, cameraOutline } from 'ionicons/icons';
+import { Share } from '@capacitor/share';
 
 // Import Components
 import { ActorInfoComponent } from '../../components/actor-info/actor-info.component';
@@ -97,20 +98,6 @@ export class ActorDetailsPage implements OnInit {
     });
   }
 
-  async shareActor() {
-    if (!this.actor) return;
-  
-    try {
-      await navigator.share({
-        title: this.actor.name,
-        text: this.actor.biography,
-        url: window.location.href
-      });
-    } catch (error) {
-      this.errorHandler.handleError(error, 'Failed to share actor');
-    }
-  }
-
   private async loadRatings() {
     if (!this.actor?.id) return;
     
@@ -153,6 +140,21 @@ export class ActorDetailsPage implements OnInit {
       this.errorHandler.showSuccess('Rating submitted successfully');
     } catch (error) {
       this.errorHandler.handleError(error, 'Error submitting rating');
+    }
+  }
+
+  async shareActor() {
+    if (!this.actor) return;
+
+    try {
+      await Share.share({
+        title: this.actor.name,
+        text: `Check out ${this.actor.name}: ${this.actor.biography?.slice(0, 100)}...`,
+        dialogTitle: 'Share Actor Profile',
+        url: window.location.href
+      });
+    } catch (error) {
+      this.errorHandler.handleError(error, 'Failed to share');
     }
   }
 }
