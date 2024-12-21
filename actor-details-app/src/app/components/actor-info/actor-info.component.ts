@@ -16,8 +16,8 @@ import {
   IonItem,
   IonLabel,
   IonList,
-  IonButtons,     // Added
-  IonBackButton   // Added
+  IonButtons,    
+  IonBackButton   
 } from '@ionic/angular/standalone';
 import { Actor } from '../../models/actor.interface';
 
@@ -48,6 +48,7 @@ import { Actor } from '../../models/actor.interface';
   ]
 })
 export class ActorInfoComponent  implements OnInit {
+  //Input properties to receive data from a parent component
   @Input() actor?: Actor;
   @Input() isLoading: boolean = false;
   @Input() error?: string;
