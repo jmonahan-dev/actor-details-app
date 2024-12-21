@@ -9,11 +9,14 @@
 </ion-header>
 
 <ion-content>
+  <!-- Loading spinner while data is being fetched -->
   @if (isLoading) {
     <div class="loading-container">
       <ion-spinner></ion-spinner>
     </div>
-  } @else if (error) {
+  } 
+  <!-- Error message if something goes wrong -->
+  @else if (error) {
     <ion-card>
       <ion-card-header>
         <ion-card-title color="danger">Error Loading Actor</ion-card-title>
@@ -22,7 +25,10 @@
         <p>{{error}}</p>
       </ion-card-content>
     </ion-card>
-  } @else if (actorDetails) {
+  } 
+  <!-- Actor details display when data is loaded -->
+  @else if (actorDetails) {
+    <!-- Profile image card -->
     <ion-card>
       <div class="image-container">
         @if (actorDetails.profile_path) {
@@ -31,17 +37,20 @@
                class="actor-image">
         }
       </div>
+      <!-- Basic actor information -->
       <ion-card-header>
         <ion-card-title>{{actorDetails.name}}</ion-card-title>
         @if (actorDetails.birthday) {
           <ion-card-subtitle>Born: {{actorDetails.birthday | date}}</ion-card-subtitle>
         }
       </ion-card-header>
+      <!-- Actor biography -->
       <ion-card-content>
         <p>{{actorDetails.biography}}</p>
       </ion-card-content>
     </ion-card>
 
+    <!-- Known movies/TV shows section -->
     @if (actorDetails.combined_credits?.cast?.length) {
       <ion-card>
         <ion-card-header>
