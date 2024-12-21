@@ -1,6 +1,6 @@
 // Main app component that controls the application shell and theme toggling
 import { Component } from '@angular/core';
-import { IonApp, IonRouterOutlet, IonHeader, IonToolbar, IonButtons, IonButton, IonIcon } from '@ionic/angular/standalone';
+import { IonApp, IonRouterOutlet, IonHeader, IonToolbar, IonButtons, IonButton, IonIcon, IonTitle } from '@ionic/angular/standalone';
 import { moon, sunny } from 'ionicons/icons';
 import { addIcons } from 'ionicons';
 import { ThemeService } from './services/theme.service';
@@ -21,7 +21,8 @@ import { filter } from 'rxjs/operators';
     IonButtons,
     IonButton,
     IonIcon,
-    IonBackButton
+    IonBackButton,
+    IonTitle
   ],
 })
 export class AppComponent {
@@ -29,6 +30,7 @@ export class AppComponent {
   isDarkMode = false;
   // Control visibility of the back button
   showBackButton = false;
+  pageTitle: string = 'Actor Details';
 
   constructor(
     private themeService: ThemeService,
