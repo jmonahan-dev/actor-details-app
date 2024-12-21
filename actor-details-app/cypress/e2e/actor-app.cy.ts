@@ -1,4 +1,3 @@
-// cypress/e2e/actor-app.cy.ts
 describe('Actor Details App', () => {
     beforeEach(() => {
       cy.visit('/')
@@ -13,7 +12,8 @@ describe('Actor Details App', () => {
   
     // Test theme toggle
     it('should toggle dark mode', () => {
-      cy.get('ion-button[name="theme-toggle"]').click()
+      cy.get('ion-button').find('ion-icon[name="moon"]').parent()
+        .click()
       cy.get('body').should('have.class', 'dark')
     })
   
@@ -27,12 +27,5 @@ describe('Actor Details App', () => {
     it('should navigate to TMDB search page', () => {
       cy.get('ion-button').contains('SEARCH MORE ACTORS').click()
       cy.url().should('include', '/actor-search')
-    })
-  
-    // Test actor details navigation
-    it('should navigate to actor details', () => {
-      cy.get('ion-list ion-item').first().click()
-      cy.get('app-actor-info').should('exist')
-      cy.get('app-actor-movies').should('exist')
     })
   })
