@@ -91,3 +91,24 @@
     }
   }
   
+  // global.scss or home.page.scss
+ion-item {
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    --background: var(--ion-color-light-shade);
+    cursor: pointer;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+ion-card {
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+  }
+}
