@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { expect } from 'chai';
 
 import { CameraService } from './camera.service';
 
@@ -11,6 +12,6 @@ describe('CameraService', () => {
   });
 
   it('should be created', () => {
-    expect(service).toBeTruthy();
+    expect(service).to.exist;
   });
 });
