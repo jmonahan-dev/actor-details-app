@@ -49,19 +49,24 @@ export class TmdbActorDetailsPage implements OnInit {
     this.loadActorDetails();
   }
 
+  //Method to load actor details based on the route parameter
   private async loadActorDetails() {
-    const id = this.route.snapshot.paramMap.get('id');
+    const id = this.route.snapshot.paramMap.get('id');//Retrieve the actor ID from the route
     if (!id) {
+      //Handle the case where no ID is found in the route
       this.error = 'Actor ID not found';
       return;
     }
 
     try {
+      //Call the TMDB service to fetch actor details
       this.actorDetails = await this.tmdbService.getActorDetails(id);
     } catch (error) {
+      //Handle errors that occur during the fetch process
       this.errorHandler.handleError(error, 'Failed to load actor details');
       this.error = 'Failed to load actor details';
     } finally {
+      //Reset the loading state regardless of success or failure
       this.isLoading = false;
     }
   }
