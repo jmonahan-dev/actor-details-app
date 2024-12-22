@@ -22,7 +22,9 @@ The Actor Details App is a mobile application designed for exploring actor detai
  ![alt text](image-2.png)
  ![alt text](image-3.png)
 
+## Link to a video of my app in use on my phone.
 
+https://youtube.com/shorts/0lK8I0KPpNs?feature=share
 
 ## Running the Application
 
@@ -133,13 +135,23 @@ The Actor Details App is built using a modular and scalable Angular structure. E
 - **Actor AI Insights**: Provides generative AI insights.
 - **Actor Photo Comparison**: Allows side-by-side photo comparisons.
 - **Actor Social**: Displays actor social media links.
+- **Actor Awards**: Displays actor awards.
 
 ### Services
+- **Actor Service**:
+      - Manages the retrieval, caching, and searching of actor data.
+      - Retrieves actors from Firebase and falls back to locally cached or mock data when offline.
+      - Provides functionality to search actors based on user queries.
 - **Firebase Service**: Handles CRUD operations for actor data and reviews.
 - **AI Recommendation Service**: Provides actor recommendations and insights.
 - **Ratings Service**: Manages user reviews and calculates average ratings.
 - **TMDB Service**: Integrates with TMDB API for additional actor data.
 - **Camera Service**: Utilizes Capacitor’s Camera plugin for capturing images.
+- **Error Handler Service**: Manages application-wide error handling and displays user-friendly messages.
+- **Gemini Service**: Integrates with Google's generative AI API to fetch professional actor insights.
+- **Network Service**: Monitors the device's network status and handles online/offline scenarios.
+- **Storage Service**: Manages local data caching for offline use and preferences storage.
+- **Theme Service**: Handles application theme toggling between light and dark modes.
 
 ### Data Storage
 - **Firebase Firestore**: Stores actor details, ratings, and reviews.
@@ -148,6 +160,8 @@ The Actor Details App is built using a modular and scalable Angular structure. E
 - **Service Worker Cache**: Ensures offline availability for critical assets.
 
 Add a screenshot of the application architecture.
+![alt text](image-4.png)
+![alt text](image-5.png)
 
 ## Roadblocks and Unfinished Functionality
 
@@ -159,20 +173,19 @@ Discuss the issues you faced with creating your application. Provide possible so
 1. **Dependency Conflicts**  
    Resolved issues with Angular dependencies while adding Capacitor plugins.
 
-2. **Offline Capabilities**  
-   Limited to basic fallback and caching; dynamic offline functionality not implemented.
+2. **Testing Environment**
+   Setting up Cypress tests for a real-time, dynamic application was time-consuming and required multiple retries.
 
 ### Unfinished Features
   
 - Full unit and integration test coverage for all components and services.
 
-### What Could Be Improved
 
-- Incorporate more advanced animations and transitions for better UX.  
+### What Could Be Improved
+  
 - Enhance documentation with more visuals and architecture diagrams.
+- Prioritize writing unit tests, integration tests, and end-to-end tests to ensure app reliability.
 
 ## Resources
-
-Provide links to resources used:
 
 * [YouTube](https://www.youtube.com/watch?v=Y0vH5Cm3HAk) - YouTube Tutorial I found helpful
