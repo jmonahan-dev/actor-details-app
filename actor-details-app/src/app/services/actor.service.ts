@@ -1,3 +1,4 @@
+// This service handles actor data, including fetching from Firebase and local storage
 import { Injectable } from '@angular/core';
 import { Actor } from '../models/actor.interface';
 import { Observable, of, from  } from 'rxjs';
@@ -59,24 +60,30 @@ export class ActorService {
     private storageService: StorageService
   ) { }
     
+  // Get all actors, first trying Firebase and falling back to local storage
   getActors(): Observable<Actor[]> {
     return from(this.firebaseService.getActors()).pipe(
+      // Save actors to local storage if fetched from Firebase
       tap(actors => this.storageService.saveActors(actors)),
       catchError(() => {
         console.log('Using cached data');
         return from(this.storageService.getActors()).pipe(
+          // Use mock actors if no actors are found in local storage
           map(actors => actors.length ? actors : this.mockActors)
         );
       })
     );
   }
 
+  // Get a specific actor by ID, first trying Firebase and falling back to local storage
   getActorById(id: string): Observable<Actor | undefined> {
     return from(this.firebaseService.getActorById(id)).pipe(
-      map(actor => actor ?? undefined), // Convert null to undefined
+      // Convert null to undefined
+      map(actor => actor ?? undefined),
       catchError(() => {
         console.log('Using cached data for actor');
         return from(this.storageService.getActors()).pipe(
+          // Find actor by ID in local storage or mock actors
           map(actors => actors.find(actor => actor.id === id) || 
                        this.mockActors.find(actor => actor.id === id))
         );
@@ -84,13 +91,16 @@ export class ActorService {
     );
   }
 
+  // Search for actors by name, first trying Firebase and falling back to local storage
   searchActors(query: string): Observable<Actor[]> {
     return from(this.firebaseService.searchActors(query)).pipe(
       catchError(() => {
         console.log('Using cached data for search');
         return from(this.storageService.getActors()).pipe(
           map(actors => {
+            // Use mock actors if no actors are found in local storage
             const actorsToSearch = actors.length ? actors : this.mockActors;
+            // Filter actors by name
             return actorsToSearch.filter(actor => 
               actor.name.toLowerCase().includes(query.toLowerCase())
             );
@@ -99,9 +109,6 @@ export class ActorService {
       })
     );
   }
-
-  
-
 }
 
 
