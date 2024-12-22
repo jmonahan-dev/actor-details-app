@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
+import { assert } from 'chai'; // Import chai assertion library
 
 import { ActorListComponent } from './actor-list.component';
 
@@ -19,6 +20,6 @@ describe('ActorListComponent', () => {
   }));
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    assert.isTrue(!!component); // Use chai's assert.isTrue
   });
 });

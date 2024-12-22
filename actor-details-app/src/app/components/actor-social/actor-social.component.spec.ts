@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { assert } from 'chai'; // Import chai assertion library
 
 import { ActorSocialComponent } from './actor-social.component';
 
@@ -17,6 +18,6 @@ describe('ActorSocialComponent', () => {
   }));
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    assert.isTrue(!!component); // Use chai's assert.isTrue
   });
 });
