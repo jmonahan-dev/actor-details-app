@@ -53,6 +53,11 @@ Follow these steps to set up and run the application:
 - npx cap add android
 - npx cap open android
 
+In case of dependency conflicts during installation or if needed, you can use the --legacy-peer-deps flag. For example:
+
+npm install --legacy-peer-deps
+This ensures that the dependencies are installed, bypassing peer dependency conflicts.
+
 ## Minimum Project Requirments
 
 ## Confirmed Features
